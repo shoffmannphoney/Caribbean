@@ -1,0 +1,1230 @@
+﻿@page "/CN_Map"
+@using GameCore
+@using GameCore.Core
+@using GameCore.Model
+@using GameCore.Defs
+@using System.Globalization
+@using GlobalDefines
+@using Microsoft.JSInterop
+@inject IJSRuntime JS
+
+@* UIServices of IFF.Client (same scoped instance as in Game.razor) *@
+@inject IFF.Client.UIServices UIS
+@implements IFF.Client.IGameMap
+
+
+                <div id="square01" style="position:absolute;top:1100px;left:1550px;width:350px;height:275px;border:0px solid @UIS.Webcol_FG;box-sizing:border-box;">
+                   @if (MapAvail(IFGame.CG.L27_Shaft))
+                    {
+                        <button id="Loc27" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L02_Dunes.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L27_Shaft.Id ? "current" : "" ) @(LocHasInfo("Loc27") ? "has-info" : "")" @onclick='() => SelectLoc("Loc27")'  style="position:absolute;top:200px;left:25px;">@IFGame.CG.L27_Shaft.LocationProp.DescShort()</button>
+                    }
+                   @if (MapAvail(IFGame.CG.L28_Alien_HQ))
+                    {
+                    <button id="Loc28" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L28_Alien_HQ.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L28_Alien_HQ.Id ? "current" : "" ) @(LocHasInfo("Loc28") ? "has-info" : "")" @onclick='() => SelectLoc("Loc28")'  style="position:absolute;top:100px;left:25px;">@IFGame.CG.L28_Alien_HQ.LocationProp.DescShort()</button>
+                    }
+                    @if (MapAvail(IFGame.CG.L30_Chamber))
+                    {    
+                    <button id="Loc30" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L30_Chamber.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L30_Chamber.Id ? "current" : "" ) @(LocHasInfo("Loc30") ? "has-info" : "")" @onclick='() => SelectLoc("Loc30")'  style="position:absolute;top:25px;left:200px;">@IFGame.CG.L30_Chamber.LocationProp.DescShort()</button>
+                    }
+                    <!--
+                           <DoubleArrow X1="260" Y1="150" X2="260" Y2="195" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                           -->
+                    @if (MapAvail(IFGame.CG.L27_Shaft, IFGame.CG.L28_Alien_HQ))
+                    {
+                        <DoubleArrow X1="85" Y1="150" X2="85" Y2="195" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    else if (MapAvail(IFGame.CG.L27_Shaft ) )
+                    {
+                        <FirstArrow X1="85" Y1="165" X2="85" Y2="180" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+
+                    }
+                    @if (MapAvail(IFGame.CG.L30_Chamber, IFGame.CG.L28_Alien_HQ))
+                    {
+                        <DoubleArrow X1="150" Y1="95" X2="195" Y2="80" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    else if (MapAvail(IFGame.CG.L28_Alien_HQ ) )
+                    {
+                        <SecondArrow X1="150" Y1="95" X2="165" Y2="80" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+
+                    }
+                </div>
+
+                @if( MapAvail( IFGame.CG.L28_Alien_HQ))
+                {
+                    <TitledSquare Id="square01a" Left="1550" Top="1100" Width="350" Height="275" Text=@IFGame.UI_Map_Cavern />
+                    
+                }
+                else if ( MapAvail( IFGame.CG.L27_Shaft))
+                {
+                    <TitledSquare Id="square01a" Left="1550" Top="1100" Width="350" Height="275" Text=@IFGame.UI_Map_Unknown />
+
+                }
+                <div id="square02" style="position:absolute;top:1500px;left:1200px;width:525px;height:100px;border:0px solid @UIS.Webcol_FG;box-sizing:border-box;">
+                   @if (MapAvail(IFGame.CG.L05_Stone_Path_Cave))
+                    {
+                        <button id="Loc05" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L05_Stone_Path_Cave.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L05_Stone_Path_Cave.Id ? "current" : "" ) @(LocHasInfo("Loc05") ? "has-info" : "")" @onclick='() => SelectLoc("Loc05")'  style="position:absolute;top:25px;left:25px;">@IFGame.CG.L05_Stone_Path_Cave.LocationProp.DescShort()</button>
+                    }
+                   @if (MapAvail(IFGame.CG.L06_Cave))
+                    {
+                        <button id="Loc06" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L06_Cave.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L06_Cave.Id ? "current" : "" ) @(LocHasInfo("Loc06") ? "has-info" : "")" @onclick='() => SelectLoc("Loc06")'  style="position:absolute;top:25px;left:200px;">@IFGame.CG.L06_Cave.LocationProp.DescShort()</button>
+                    }
+                    @if (MapAvail(IFGame.CG.L26_Lair))
+                    {
+                        <button id="Loc26" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L26_Lair.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L26_Lair.Id ? "current" : "" ) @(LocHasInfo("Loc26") ? "has-info" : "")" @onclick='() => SelectLoc("Loc26")'  style="position:absolute;top:25px;left:375px;">@IFGame.CG.L26_Lair.LocationProp.DescShort()</button>
+                    }
+                    @if (MapAvail(IFGame.CG.L05_Stone_Path_Cave, IFGame.CG.L06_Cave))
+                    {
+                        <DoubleArrow X1="150" Y1="47" X2="195" Y2="47" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    else if (MapAvail(IFGame.CG.L05_Stone_Path_Cave ) )
+                    {
+                        <SecondArrow X1="150" Y1="47" X2="180" Y2="47" Opacity="50" Color="@UIS.Webcol_FGAccent2" StrokeWidth="1" />
+
+                    }
+                    @if (MapAvail(IFGame.CG.L26_Lair, IFGame.CG.L06_Cave))
+                    {
+                        <DoubleArrow X1="325" Y1="47" X2="370" Y2="47" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    else if (MapAvail(IFGame.CG.L06_Cave ) )
+                    {
+                        <SecondArrow X1="325" Y1="47" X2="355" Y2="47" Opacity="50" Color="@UIS.Webcol_FGAccent2" StrokeWidth="1" />
+
+                    }
+        </div>
+                @if( MapAvail( IFGame.CG.L05_Stone_Path_Cave))
+                {
+                   <TitledSquare Id="square02a" Left="1200" Top="1500" Width="525" Height="100" Text=@IFGame.UI_Map_Grotto />
+                }
+             @if (MapAvail(IFGame.CG.L26_Lair, IFGame.CG.L27_Shaft))
+                {
+                    <DoubleArrowDU X1="1635" Y1="1350" X2="1635" Y2="1520" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                }
+                @if (MapAvail(IFGame.CG.L26_Lair, IFGame.CG.L14_Jungle_Clearing ) && ( ( IFGame.CG.I14_Open_Stone_Statue.Location.Id == IFGame.CG.L14_Jungle_Clearing.Id && IFGame.CG.I14_Open_Stone_Statue.IsClosed == false ) || MapMode == true )  )
+                {
+                    <DoubleArrow X1="1635" Y1="1580" X2="1635" Y2="1650" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    <button id="Loc14a" class="MapConnector" @onclick='() => SelectLoc("Loc14")'   style="position:absolute;top:1655px;left:1575px;">@IFGame.CG.L14_Jungle_Clearing.LocationProp.DescShort()</button>
+                }
+
+                <div id="square03" style="position:absolute;left:900px;top:1750px;width:1775px;height:200px;border:0px solid @UIS.Webcol_FG;box-sizing:border-box;">
+                    @if (MapAvail(IFGame.CG.L04_Stone_Path))
+                    {
+                        if( MapAvail( IFGame.CG.L05_Stone_Path_Cave))
+                        {
+                            <button id="Loc04" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L04_Stone_Path.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L04_Stone_Path.Id ? "current" : "" ) @(LocHasInfo("Loc04") ? "has-info" : "")" @onclick='() => SelectLoc("Loc04")'  style="position:absolute;top:25px;left:25px;">@IFGame.CG.L04_Stone_Path.LocationProp.DescShort()</button>
+                        }
+                        else
+                        {
+                            <button id="Loc04" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L04_Stone_Path.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L04_Stone_Path.Id ? "current" : "" ) @(LocHasInfo("Loc04") ? "has-info" : "")" @onclick='() => SelectLoc("Loc04")'  style="position:absolute;top:25px;left:720px;">@IFGame.CG.L04_Stone_Path.LocationProp.DescShort()</button>
+
+                        }
+                    }
+                    @if (MapAvail(IFGame.CG.L03_Bay))
+                    {
+                        <button id="Loc03" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L03_Bay.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L03_Bay.Id ? "current" : "") @(LocHasInfo("Loc03") ? "has-info" : "")"  @onclick='() => SelectLoc("Loc03")' style="position:absolute;top:125px;left:900px;">@IFGame.CG.L03_Bay.LocationProp.DescShort()</button>
+                    }
+                    @if (MapAvail(IFGame.CG.L02_Dunes))
+                    {
+                        <button id="Loc02" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L02_Dunes.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L02_Dunes.Id ? "current" : "" )  @(LocHasInfo("Loc02") ? "has-info" : "")" @onclick='() => SelectLoc("Loc02")' style="position:absolute;top:25px;left:1270px;">@IFGame.CG.L02_Dunes.LocationProp.DescShort()</button>
+                    }
+                    @if (MapAvail(IFGame.CG.L01_Beach))
+                    {
+                        <button id="Loc01" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L01_Beach.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L01_Beach.Id ? "current" : "") @(LocHasInfo("Loc01") ? "has-info" : "")" @onclick='() => SelectLoc("Loc01")' style="position:absolute;top:125px;left:1270px;">@IFGame.CG.L01_Beach.LocationProp.DescShort()</button>
+                    }
+                    @if (MapAvail(IFGame.CG.L07_Beach_Ship))
+                    {
+                        <button id="Loc07" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L07_Beach_Ship.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L07_Beach_Ship.Id ? "current" : "" ) @(LocHasInfo("Loc07") ? "has-info" : "")" @onclick='() => SelectLoc("Loc07")' style="position:absolute;top:125px;left:1625px;">@IFGame.CG.L07_Beach_Ship.LocationProp.DescShort()</button>
+                    }
+                    @if (MapAvail(IFGame.CG.L36_Small_Hill))
+                    {
+                        <button id="Loc36" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L36_Small_Hill.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L36_Small_Hill.Id ? "current" : "" ) @(LocHasInfo("Loc36") ? "has-info" : "")" @onclick='() => SelectLoc("Loc36")'  style="position:absolute;top:25px;left:1450px;">@IFGame.CG.L36_Small_Hill.LocationProp.DescShort()</button>
+                    }
+                    @if (MapAvail(IFGame.CG.L04_Stone_Path, IFGame.CG.L03_Bay))
+                    {
+                        if( MapAvail( IFGame.CG.L05_Stone_Path_Cave))
+                        {
+                            <DoubleArrow X1="150" Y1="75" X2="895" Y2="125" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                        }
+                        else
+                        {
+                            <DoubleArrow X1="850" Y1="75" X2="895" Y2="125" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                            
+                        }
+                    }
+                    else if ( MapAvail(IFGame.CG.L03_Bay))
+                    {
+                        <FirstArrow X1="880" Y1="110" X2="895" Y2="125" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+
+                    }
+                    @if (MapAvail(IFGame.CG.L01_Beach, IFGame.CG.L03_Bay))
+                    {
+                        <DoubleArrow X1="1025" Y1="147" X2="1265" Y2="147" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    else
+                    {
+                        <FirstArrow X1="1250" Y1="147" X2="1265" Y2="147" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+
+                    }
+                    @if (MapAvail(IFGame.CG.L01_Beach, IFGame.CG.L02_Dunes))
+                    {
+                        <DoubleArrow X1="1330" Y1="75" X2="1330" Y2="120" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    else
+                    {
+                        <FirstArrow X1="1330" Y1="105" X2="1330" Y2="120" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+
+                    }
+                    @if (MapAvail(IFGame.CG.L01_Beach, IFGame.CG.L07_Beach_Ship))
+                    {
+                        <DoubleArrow X1="1395" Y1="147" X2="1620" Y2="147" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    else
+                    {
+                        <SecondArrow X1="1395" Y1="147" X2="1410" Y2="147" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+
+                    }
+                    @if (MapAvail(IFGame.CG.L36_Small_Hill, IFGame.CG.L07_Beach_Ship))
+                    {
+                        <DoubleArrow X1="1580" Y1="80" X2="1620" Y2="120" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    else if (MapAvail(IFGame.CG.L07_Beach_Ship))
+                    {
+                        <FirstArrow X1="1605" Y1="105" X2="1620" Y2="120" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                        
+                    }
+                </div>
+
+                <!-- Square5a erscheint überhaupt nur, wenn eine zweite Region sichtbar ist -->               
+                @if( MapAvail( IFGame.CG.L02_Dunes ) && MapAvailOr( IFGame.CG.L11_Jungle, IFGame.CG.L12_Jungle, IFGame.CG.L13_Jungle) )
+                {
+                    if( MapAvail( IFGame.CG.L05_Stone_Path_Cave))
+                    {
+                        <TitledSquare Id="square05a" Left="900" TextShift="-100" ="1750" Width="1775" Height="200" Text=@IFGame.UI_Map_Shore />
+
+                    }
+                    else
+                    {
+                        <TitledSquare Id="square05a" Left="1590" TextShift="-100" Top="1750" Width="1085" Height="200" Text=@IFGame.UI_Map_Shore />
+
+                    }
+
+                }
+
+
+                @if (MapAvail(IFGame.CG.L04_Stone_Path, IFGame.CG.L05_Stone_Path_Cave))
+                {
+                    <DoubleArrow X1="1045" Y1="1770" X2="1220" Y2="1575" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                }
+                else if (MapAvail(IFGame.CG.L04_Stone_Path) && IFGame.CG.ST_Waterfall_Try.Val > 0)
+                {
+                    <SecondArrow X1="1740" Y1="1770" X2="1755" Y2="1755" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+
+                }
+
+              @if (MapAvail(IFGame.CG.L07_Beach_Ship, IFGame.CG.L08_Ship_Deck))
+                {
+                    <SecondArrow X1="2650" Y1="1875" X2="2770" Y2="1820" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    <SecondArrowCurved X1="2770" Y1="1797" X2="2590" Y2="1875" Curvature="50" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                }
+                  @if (MapAvail(IFGame.CG.L02_Dunes, IFGame.CG.L12_Jungle))
+                {
+                    <DoubleArrow X1="2230" Y1="1770" X2="2230" Y2="1675" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                }
+                else if (MapAvail(IFGame.CG.L02_Dunes) )
+                {
+                    <SecondArrow X1="2230" Y1="1770" X2="2230" Y2="1755" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+
+                }
+                @if (MapAvail(IFGame.CG.L02_Dunes, IFGame.CG.L11_Jungle))
+                {
+                    <DoubleArrow X1="2170" Y1="1770" X2="2120" Y2="1675" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                }
+                else if (MapAvail(IFGame.CG.L02_Dunes) )
+                {
+                    <SecondArrow X1="2170" Y1="1770" X2="2155" Y2="1755" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+
+                }
+                @if (MapAvail(IFGame.CG.L02_Dunes, IFGame.CG.L13_Jungle))
+                {
+                    <DoubleArrow X1="2295" Y1="1770" X2="2350" Y2="1675" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                }
+                else if (MapAvail(IFGame.CG.L02_Dunes) )
+                {
+                    <SecondArrow X1="2295" Y1="1770" X2="2310" Y2="1755" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+
+                }
+                @if (MapAvail(IFGame.CG.L03_Bay, IFGame.CG.L21_Boat_Shore))
+                {
+                    <DoubleArrowTxt X1="1860" Y1="1925" X2="1860" Y2="2120" Text1="@IFGame.UI_Map_Exit" Text2="@IFGame.UI_Map_Enter" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                }
+                else if (MapAvail(IFGame.CG.L03_Bay) )
+                {
+                    <SecondArrowTxt X1="1860" Y1="1925" X2="1860" Y2="1940" Text1="" Text2="@IFGame.UI_Map_Enter" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+
+                }
+         <div id="square04" style="position:absolute;left:2750px;top:1750px;width:350px;height:200px;border:0px solid @UIS.Webcol_FG;box-sizing:border-box;">
+                    @if (MapAvail(IFGame.CG.L08_Ship_Deck))
+                    {
+                        <button id="Loc08" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L08_Ship_Deck.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L08_Ship_Deck.Id ? "current" : "" ) @(LocHasInfo("Loc08") ? "has-info" : "")" @onclick='() => SelectLoc("Loc08")'  style="position:absolute;top:25px;left:25px;">@IFGame.CG.L08_Ship_Deck.LocationProp.DescShort()</button>
+                    }
+                    @if (MapAvail(IFGame.CG.L09_Ship_Below_Deck))
+                    {
+                        <button id="Loc09" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L09_Ship_Below_Deck.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L09_Ship_Below_Deck.Id ? "current" : "" ) @(LocHasInfo("Loc09") ? "has-info" : "")" @onclick='() => SelectLoc("Loc09")'  style="position:absolute;top:125px;left:25px;">@IFGame.CG.L09_Ship_Below_Deck.LocationProp.DescShort()</button>
+                    }
+                    @if (MapAvail(IFGame.CG.L10_Captains_Cabin))
+                    {
+                        <button id="Loc10" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L10_Captains_Cabin.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L10_Captains_Cabin.Id ? "current" : "" ) @(LocHasInfo("Loc10") ? "has-info" : "")" @onclick='() => SelectLoc("Loc10")'  style="position:absolute;top:25px;left:200px;">@IFGame.CG.L10_Captains_Cabin.LocationProp.DescShort()</button>
+                    }
+                    @if (MapAvail(IFGame.CG.L08_Ship_Deck, IFGame.CG.L09_Ship_Below_Deck))
+                    {
+                        <DoubleArrowDU X1="85" Y1="75" X2="85" Y2="120" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    else if (MapAvail(IFGame.CG.L08_Ship_Deck) )
+                    {
+                        <SecondArrowD X1="85" Y1="75" X2="85" Y2="90" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+
+                    }
+
+                    @if (MapAvail(IFGame.CG.L08_Ship_Deck, IFGame.CG.L10_Captains_Cabin))
+                    {
+                        <DoubleArrow X1="150" Y1="47" X2="195" Y2="47" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                      else if (MapAvail(IFGame.CG.L08_Ship_Deck) )
+                    {
+                        <SecondArrow X1="150" Y1="47" X2="165" Y2="47" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+
+                    }
+              </div>
+                @if (MapAvail(IFGame.CG.L08_Ship_Deck))
+                {
+                    <TitledSquare Id="square04a" Left="2750" Top="1750" Width="350" Height="200" Text=@IFGame.UI_Map_Ship />
+                }
+
+            <div id="square05" style="position:absolute;left:1800px;top:1400px;width:1050px;height:300px;border:0px solid @UIS.Webcol_FG;box-sizing:border-box;">
+                @if (MapAvail(IFGame.CG.L11_Jungle))
+                {
+                    <button id="Loc11" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L11_Jungle.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L11_Jungle.Id ? "current" : "" ) @(LocHasInfo("Loc11") ? "has-info" : "")" @onclick='() => SelectLoc("Loc11")'  style="position:absolute;top:225px;left:200px;">@IFGame.CG.L11_Jungle.LocationProp.DescShort()</button>
+                }
+                @if (MapAvail(IFGame.CG.L12_Jungle))
+                {
+                    <button id="Loc12" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L12_Jungle.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L12_Jungle.Id ? "current" : "" ) @(LocHasInfo("Loc12") ? "has-info" : "")" @onclick='() => SelectLoc("Loc12")'  style="position:absolute;top:225px;left:375px;">@IFGame.CG.L12_Jungle.LocationProp.DescShort()</button>
+                }
+                @if (MapAvail(IFGame.CG.L13_Jungle))
+                {
+                    <button id="Loc13" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L13_Jungle.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L13_Jungle.Id ? "current" : "" ) @(LocHasInfo("Loc13") ? "has-info" : "")" @onclick='() => SelectLoc("Loc13")'  style="position:absolute;top:225px;left:550px;">@IFGame.CG.L13_Jungle.LocationProp.DescShort()</button>
+                }
+                @if (MapAvail(IFGame.CG.L14_Jungle_Clearing))
+                {
+                    <button id="Loc14" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L14_Jungle_Clearing.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L14_Jungle_Clearing.Id ? "current" : "" ) @(LocHasInfo("Loc14") ? "has-info" : "")" @onclick='() => SelectLoc("Loc14")'  style="position:absolute;top:125px;left:725px;">@IFGame.CG.L14_Jungle_Clearing.LocationProp.DescShort()</button>
+                }
+                    @if (MapAvail(IFGame.CG.L14_Jungle_Clearing) && ((IFGame.CG.I14_Open_Stone_Statue.Location.Id == IFGame.CG.L14_Jungle_Clearing.Id && IFGame.CG.I14_Open_Stone_Statue.IsClosed == false) || MapMode == true))
+                {
+                    <DoubleArrowTxt X1="785" Y1="180" X2="785" Y2="220" Text1="" Text2="D" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    <button id="Loc26a" class="MapConnector @(UIS.MapSelectedLoc == IFGame.CG.L26_Lair.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L26_Lair.Id ? "current" : "" ) @(LocHasInfo("Loc26") ? "has-info" : "")" @onclick='() => SelectLoc("Loc26")'  style="position:absolute;top:225px;left:725px;">@IFGame.CG.L26_Lair.LocationProp.DescShort()</button>
+                }
+                @if (MapAvail(IFGame.CG.L15_Slope))
+                {
+                    <button id="Loc15" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L15_Slope.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L15_Slope.Id ? "current" : "" ) @(LocHasInfo("Loc15") ? "has-info" : "")" @onclick='() => SelectLoc("Loc15")'  style="position:absolute;top:25px;left:550px;">@IFGame.CG.L15_Slope.LocationProp.DescShort()</button>
+                }
+                @if (MapAvail(IFGame.CG.L24_Treehouse))
+                {
+                    <button id="Loc24" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L24_Treehouse.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L24_Treehouse.Id ? "current" : "" ) @(LocHasInfo("Loc24") ? "has-info" : "")" @onclick='() => SelectLoc("Loc24")'  style="position:absolute;top:125px;left:550px;">@IFGame.CG.L24_Treehouse.LocationProp.DescShort()</button>
+                }
+                @if (MapAvail(IFGame.CG.L23_Shed))
+                {
+                    <button id="Loc23" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L23_Shed.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L23_Shed.Id ? "current" : "" ) @(LocHasInfo("Loc23") ? "has-info" : "")" @onclick='() => SelectLoc("Loc23")'  style="position:absolute;top:125px;left:900px;">@IFGame.CG.L23_Shed.LocationProp.DescShort()</button>
+                }
+                @if (MapAvail(IFGame.CG.L18_Outside_Pirates_Lair))
+                {
+                    <button id="Loc18" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L18_Outside_Pirates_Lair.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L18_Outside_Pirates_Lair.Id ? "current" : "" ) @(LocHasInfo("Loc18") ? "has-info" : "")" @onclick='() => SelectLoc("Loc18")'  style="position:absolute;top:125px;left:25px;">@IFGame.CG.L18_Outside_Pirates_Lair.LocationProp.DescShort()</button>
+                }
+                @if (MapAvail(IFGame.CG.L19_Inside_Pirates_Lair))
+                {
+                    <button id="Loc19" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L19_Inside_Pirates_Lair.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L19_Inside_Pirates_Lair.Id ? "current" : "" ) @(LocHasInfo("Loc19") ? "has-info" : "")" @onclick='() => SelectLoc("Loc19")'  style="position:absolute;top:25px;left:25px;">@IFGame.CG.L19_Inside_Pirates_Lair.LocationProp.DescShort()</button>
+                }
+                @if (MapAvail(IFGame.CG.L32_Crevice))
+                {
+                    <button id="Loc32" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L32_Crevice.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L32_Crevice.Id ? "current" : "" ) @(LocHasInfo("Loc32") ? "has-info" : "")" @onclick='() => SelectLoc("Loc32")'  style="position:absolute;top:125px;left:200px;">@IFGame.CG.L32_Crevice.LocationProp.DescShort()</button>
+                }
+                @if (MapAvail(IFGame.CG.L32_Crevice, IFGame.CG.L33_Valley_River) )
+                {
+                        <FirstArrow X1="260" Y1="80" X2="260" Y2="120" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                        <button id="Loc33a" class="MapConnector @(UIS.MapSelectedLoc == IFGame.CG.L33_Valley_River.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L33_Valley_River.Id ? "current" : "" ) @(LocHasInfo("Loc33") ? "has-info" : "")" @onclick='() => SelectLoc("Loc33")' style="position:absolute;top:25px;left:200px;">@IFGame.CG.L33_Valley_River.LocationProp.DescShort()</button>
+                }
+                @if (MapAvail(IFGame.CG.L11_Jungle, IFGame.CG.L12_Jungle))
+                {
+                    <DoubleArrow X1="325" Y1="247" X2="370" Y2="247" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                }
+                else if (MapAvail(IFGame.CG.L11_Jungle) )
+                {
+                <SecondArrow X1="325" Y1="247" X2="340" Y2="247" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+
+                }
+                else if (MapAvail(IFGame.CG.L12_Jungle) )
+                {
+                    <FirstArrow X1="340" Y1="247" X2="355" Y2="247" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+
+                }
+               @if (MapAvail(IFGame.CG.L13_Jungle, IFGame.CG.L12_Jungle))
+                {
+                    <DoubleArrow X1="500" Y1="247" X2="545" Y2="247" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                }
+                else if (MapAvail(IFGame.CG.L13_Jungle) )
+                {
+                    <FirstArrow X1="530" Y1="247" X2="545" Y2="247" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+
+                }
+                else if (MapAvail(IFGame.CG.L12_Jungle) )
+                {
+                    <SecondArrow X1="500" Y1="247" X2="515" Y2="247" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+
+                }
+                @if (MapAvail(IFGame.CG.L11_Jungle, IFGame.CG.L32_Crevice))
+                {
+                        <DoubleArrow X1="260" Y1="220" X2="260" Y2="180" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                }
+                else if (MapAvail(IFGame.CG.L11_Jungle ) && IFGame.CG.SC_Bush_Path_Found.Active == true )
+                {
+                        <SecondArrow X1="260" Y1="220" X2="260" Y2="205" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+
+                }
+                @if (MapAvail(IFGame.CG.L11_Jungle, IFGame.CG.L18_Outside_Pirates_Lair))
+                {
+                    <DoubleArrow X1="200" Y1="220" X2="150" Y2="175" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                }
+                else if (MapAvail(IFGame.CG.L11_Jungle )  )
+                {
+                    <SecondArrow X1="200" Y1="220" X2="185" Y2="205" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                }
+
+                    @if (MapAvail(IFGame.CG.L18_Outside_Pirates_Lair, IFGame.CG.L19_Inside_Pirates_Lair))
+                    {
+                        <DoubleArrow X1="85" Y1="80" X2="85" Y2="120" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    else if (MapAvail(IFGame.CG.L18_Outside_Pirates_Lair )  )
+                    {
+                        <FirstArrow X1="85" Y1="105" X2="85" Y2="120" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    @if (MapAvail(IFGame.CG.L12_Jungle, IFGame.CG.L24_Treehouse))
+                    {
+                        <DoubleArrowDU X1="545" Y1="175" X2="500" Y2="220" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    else if (MapAvail(IFGame.CG.L12_Jungle ) && IFGame.CG.SC_Treehouse_Found.Active == true )
+                    {
+                        <FirstArrowU X1="515" Y1="205" X2="500" Y2="220" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    @if (MapAvail(IFGame.CG.L13_Jungle, IFGame.CG.L14_Jungle_Clearing ))
+                    {
+                        <DoubleArrow X1="675" Y1="225" X2="720" Y2="175" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    else if (MapAvail(IFGame.CG.L13_Jungle ) )
+                    {
+                        <SecondArrow X1="675" Y1="225" X2="690" Y2="210" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    @if (MapAvail(IFGame.CG.L23_Shed, IFGame.CG.L14_Jungle_Clearing))
+                    {
+                        <DoubleArrow X1="895" Y1="147" X2="850" Y2="147" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    else if (MapAvail(IFGame.CG.L14_Jungle_Clearing ) )
+                    {
+                        <FirstArrow X1="865" Y1="147" X2="850" Y2="147" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    @if (MapAvail(IFGame.CG.L15_Slope, IFGame.CG.L14_Jungle_Clearing))
+                    {
+                        <DoubleArrow X1="680" Y1="80" X2="720" Y2="120" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    else if (MapAvail(IFGame.CG.L14_Jungle_Clearing ) )
+                    {
+                        <FirstArrow X1="705" Y1="105" X2="720" Y2="120" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                </div>
+                @if( MapAvailOr( IFGame.CG.L11_Jungle, IFGame.CG.L12_Jungle, IFGame.CG.L13_Jungle))
+                {
+                    <TitledSquare Id="square05a" Left="1800" Top="1400" Width="1050" Height="300" Text=@IFGame.UI_Map_Jungle/>
+                    
+                }
+                   @if(MapAvail(IFGame.CG.L15_Slope, IFGame.CG.L16_Hill))
+                   {
+                    <DoubleArrowDU X1="2280" Y1="1280" X2="2405" Y2="1420" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    else if (MapAvail(IFGame.CG.L15_Slope ) )
+                    {
+                    <SecondArrowU X1="2390" Y1="1405" X2="2405" Y2="1420" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+
+            <div id="square06" style="position:absolute;left:1780px;top:2100px;width:350px;height:300px;border:0px solid @UIS.Webcol_FG;box-sizing:border-box;">
+                   @if(MapAvail(IFGame.CG.L21_Boat_Shore))
+                   {
+                        <button id="Loc21" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L21_Boat_Shore.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L21_Boat_Shore.Id ? "current" : "" ) @(LocHasInfo("Loc21") ? "has-info" : "")" @onclick='() => SelectLoc("Loc21")' style="position:absolute;top:25px;left:25px;">@IFGame.CG.L21_Boat_Shore.LocationProp.DescShort()</button>
+                   }
+                   @if(MapAvail(IFGame.CG.L22_Boat_Sea))
+                   {
+                        <button id="Loc22" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L22_Boat_Sea.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L22_Boat_Sea.Id ? "current" : "" ) @(LocHasInfo("Loc22") ? "has-info" : "")" @onclick='() => SelectLoc("Loc22")' style="position:absolute;top:125px;left:25px;">@IFGame.CG.L22_Boat_Sea.LocationProp.DescShort()</button>
+                   }
+                   @if(MapAvail(IFGame.CG.L31_Under_Water))
+                   {
+                        <button id="Loc31" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L31_Under_Water.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L31_Under_Water.Id ? "current" : "" ) @(LocHasInfo("Loc31") ? "has-info" : "")" @onclick='() => SelectLoc("Loc31")' style="position:absolute;top:225px;left:200px;">@IFGame.CG.L31_Under_Water.LocationProp.DescShort()</button>
+                   }
+                   @if(MapAvail(IFGame.CG.L21_Boat_Shore, IFGame.CG.L22_Boat_Sea))
+                   {
+                        <DoubleArrow X1="85" Y1="80" X2="85" Y2="120" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                   }
+                   @if(MapAvail(IFGame.CG.L31_Under_Water, IFGame.CG.L22_Boat_Sea))
+                   {
+
+                        <DoubleArrowDU X1="150" Y1="180" X2="195" Y2="220" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                   }
+            </div>
+            @if( MapAvail( IFGame.CG.L22_Boat_Sea ) )
+            {
+                <TitledSquare Id="square06a" Left="1780" Top="2100" Width="350" Height="300" Text=@IFGame.UI_Map_Sea/>
+            }
+            <div id="square07" style="position:absolute;left:2000px;top:1100px;width:525px;height:200px;border:0px solid @UIS.Webcol_FG;box-sizing:border-box;">
+                   @if(MapAvail(IFGame.CG.L16_Hill))
+                   {
+                        <button id="Loc16" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L16_Hill.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L16_Hill.Id ? "current" : "" ) @(LocHasInfo("Loc16") ? "has-info" : "")" @onclick='() => SelectLoc("Loc16")' style="position:absolute;top:125px;left:200px;">@IFGame.CG.L16_Hill.LocationProp.DescShort()</button>
+                   }
+                   @if(MapAvail(IFGame.CG.L17_River))
+                   {
+                        <button id="Loc17" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L17_River.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L17_River.Id ? "current" : "" ) @(LocHasInfo("Loc17") ? "has-info" : "")" @onclick='() => SelectLoc("Loc17")' style="position:absolute;top:125px;left:25px;">@IFGame.CG.L17_River.LocationProp.DescShort()</button>
+                   }
+                   @if(MapAvail(IFGame.CG.L20_Lookout))
+                   {
+                        <button id="Loc20" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L20_Lookout.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L20_Lookout.Id ? "current" : "" ) @(LocHasInfo("Loc20") ? "has-info" : "")" @onclick='() => SelectLoc("Loc20")' style="position:absolute;top:25px;left:375px;">@IFGame.CG.L20_Lookout.LocationProp.DescShort()</button>
+                   }
+                   @if(MapAvail(IFGame.CG.L16_Hill, IFGame.CG.L17_River))
+                   {
+                          <DoubleArrow X1="195" Y1="147" X2="150" Y2="147" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                   }
+                    else if (MapAvail(IFGame.CG.L16_Hill ) )
+                    {
+                          <SecondArrow X1="195" Y1="147" X2="180" Y2="147" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    @if(MapAvail(IFGame.CG.L16_Hill, IFGame.CG.L20_Lookout))
+                   {
+                          <DoubleArrowDU X2="325" Y2="120" X1="370" Y1="80" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                   }
+                    else if (MapAvail(IFGame.CG.L16_Hill ) )
+                    {
+                          <FirstArrowU X2="325" Y2="120" X1="340" Y1="105" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+          </div>
+            @if( MapAvail( IFGame.CG.L16_Hill) )
+            {
+                <TitledSquare Id="square07a" Left="2000" Top="1100" Width="525" Height="200" Text=@IFGame.UI_Map_Mountains />
+            }
+
+            <div id="square08" style="position:absolute;left:2350px;top:2100px;width:350px;height:300px;border:0px solid @UIS.Webcol_FG;box-sizing:border-box;">
+                    @if (MapAvail(IFGame.CG.L33_Valley_River))
+                    {
+                        <button id="Loc33" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L33_Valley_River.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L33_Valley_River.Id ? "current" : "" ) @(LocHasInfo("Loc33") ? "has-info" : "")" @onclick='() => SelectLoc("Loc33")' style="position:absolute;top:225px;left:25px;">@IFGame.CG.L33_Valley_River.LocationProp.DescShort()</button>
+                    }
+                    @if (MapAvail(IFGame.CG.L34_Valley_Stoneplate))
+                    {
+                        <button id="Loc34" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L34_Valley_Stoneplate.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L34_Valley_Stoneplate.Id ? "current" : "" ) @(LocHasInfo("Loc34") ? "has-info" : "")" @onclick='() => SelectLoc("Loc34")' style="position:absolute;top:25px;left:200px;">@IFGame.CG.L34_Valley_Stoneplate.LocationProp.DescShort()</button>
+                    }
+                    @if (MapAvail(IFGame.CG.L35_Valley_Geyser))
+                    {
+                        <button id="Loc35" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L35_Valley_Geyser.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L35_Valley_Geyser.Id ? "current" : "" ) @(LocHasInfo("Loc35") ? "has-info" : "")" @onclick='() => SelectLoc("Loc35")' style="position:absolute;top:25px;left:25px;">@IFGame.CG.L35_Valley_Geyser.LocationProp.DescShort()</button>
+                    }
+                    @if (MapAvail(IFGame.CG.L38_Valley_Center))
+                    {
+                        <button id="Loc38" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L38_Valley_Center.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L38_Valley_Center.Id ? "current" : "" ) @(LocHasInfo("Loc38") ? "has-info" : "")" @onclick='() => SelectLoc("Loc38")' style="position:absolute;top:125px;left:25px;">@IFGame.CG.L38_Valley_Center.LocationProp.DescShort()</button>
+                    }
+                    @if (MapAvail(IFGame.CG.L33_Valley_River, IFGame.CG.L38_Valley_Center))
+                    {
+                        <DoubleArrow X1="85" Y1="180" X2="85" Y2="220" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    else if (MapAvail(IFGame.CG.L33_Valley_River ) )
+                    {
+                        <FirstArrow X1="85" Y1="205" X2="85" Y2="220" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    @if (MapAvail(IFGame.CG.L35_Valley_Geyser, IFGame.CG.L38_Valley_Center))
+                    {
+                        <DoubleArrow X1="85" Y1="120" X2="85" Y2="80" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    else if (MapAvail(IFGame.CG.L38_Valley_Center ) )
+                    {
+                        <SecondArrow X1="85" Y1="120" X2="85" Y2="105" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    @if (MapAvail(IFGame.CG.L34_Valley_Stoneplate, IFGame.CG.L38_Valley_Center))
+                    {
+                        <DoubleArrow X1="150" Y1="120" X2="195" Y2="80" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                    else if (MapAvail(IFGame.CG.L38_Valley_Center ) )
+                    {
+                        <SecondArrow X1="85" Y1="120" X2="85" Y2="105" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    }
+                </div>
+            @if( MapAvail( IFGame.CG.L33_Valley_River ) )
+            {
+                <TitledSquare Id="square08a" Left="2350" Top="2100" Width="350" Height="300" Text=@IFGame.UI_Map_Valley />
+            }
+                @if (MapAvail(IFGame.CG.L35_Valley_Geyser, IFGame.CG.L05_Stone_Path_Cave) && ( IFGame.CG.SC_Return_From_Valley.Active == true || MapMode == true)  )
+                {
+                    <SecondArrow X1="2370" Y1="2120" X2="2300" Y2="2050" Color="@UIS.Webcol_FG" StrokeWidth="1" />
+                    <button id="Loc06a" class="MapConnector @(UIS.MapSelectedLoc == IFGame.CG.L06_Cave.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L06_Cave.Id ? "current" : "" ) @(LocHasInfo("Loc06") ? "has-info" : "")" @onclick='() => SelectLoc("Loc06")'  style="position:absolute;top:2000px;left:2170px;">@IFGame.CG.L06_Cave.LocationProp.DescShort()</button>
+                }
+
+                <div id="square09" style="position:absolute;left:900px;top:2200px;width:400px;height:100px;border:0px solid @UIS.Webcol_FG;box-sizing:border-box;">
+                   @if(MapAvail(IFGame.CG.L37_Game_Over))
+                   {
+                        <button id="Loc37" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L37_Game_Over.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L37_Game_Over.Id ? "current" : "" ) @(LocHasInfo("Loc37") ? "has-info" : "")" @onclick='() => SelectLoc("Loc37")' style="position:absolute;top:25px;left:25px;">@IFGame.CG.L37_Game_Over.LocationProp.DescShort()</button>
+                   }
+                   @if(MapAvail(IFGame.CG.L39_Startpoint))
+                   {
+                        <button id="Loc39" class="MapField @(UIS.MapSelectedLoc == IFGame.CG.L39_Startpoint.Id  ? "selected" : "") @(IFGame.CG.Hero.Location.Id == IFGame.CG.L39_Startpoint.Id ? "current" : "" ) @(LocHasInfo("Loc39") ? "has-info" : "")" @onclick='() => SelectLoc("Loc39")' style="position:absolute;top:25px;left:200px;">@IFGame.CG.L39_Startpoint.LocationProp.DescShort()</button>
+                   }
+                </div>
+
+             <!--
+
+
+
+            -->
+@code
+{
+    public static IF? GG
+    {
+        get
+        {
+            return GlobalSpecs.CurrentGame;
+        }
+        set => GlobalSpecs.CurrentGame = value;
+    }
+
+    protected override void OnInitialized()
+    {
+        if (UIS != null)
+            UIS!.SetMap(this);
+
+        // UISStatic = UIS;
+        // Refresh();
+
+    }
+
+
+    /// <summary>Show all locations and connections, visited or not (debug / full map).</summary>
+    [Parameter] public bool MapMode { get; set; }
+
+    /// <summary>Location button clicked, argument: button id ("Loc05" ...).</summary>
+    [Parameter] public EventCallback<string> OnSelectLoc { get; set; }
+
+    /// <summary>Location has notes / items / puzzle hints, argument: button id ("Loc05" ...).</summary>
+    [Parameter] public Func<string, bool>? HasInfo { get; set; }
+
+    public async Task SelectLoc(string loc)
+    {
+        int tLoc = UIS.MapSelectedLoc;
+        await UIS.JS.InvokeVoidAsync("ScrollElementIntoViewX", loc);
+
+        int tVal = Int32.Parse(loc.SubString(3, 2)) + IFGame.CG.L01_Beach.Id - 1;
+
+        if (tVal == tLoc)
+        {
+            await ShowMapInfo();
+            UIS.MapRenderKey++;
+            await InvokeAsync(StateHasChanged);
+            UIS.DoRoute(tVal);
+
+
+        }
+        else
+        {
+            UIS.MapSelectedLoc = tVal;
+
+            UIS.MapInfo = null;
+
+            IFObject lCurrent = GG.FindObject((ID)tVal);
+
+            if (lCurrent != null)
+            {
+                // Notiz
+                if (lCurrent.Note != null)
+                {
+                    UIS.MapInfo += "<b>" + IFGame.Note_Here + "</b>" + lCurrent.Note + "<br>";
+                }
+
+                // Items
+                int ct = 0;
+                foreach (IFObject o in IFGame.CG.ObjectList.Values)
+                {
+                    if (o.Location?.Id == lCurrent.Id && o.DescriptionLoc == null && o.IsBackground == false && o.IsTakeableLoc(lCurrent))
+                    {
+                        ct++;
+                        if (o.IsContainer && o.IsClosed == false && o.IsInvisibleIn == false)
+                        {
+                            ct += UIS.CountMapItems(lCurrent, o, LocRef.In);
+                        }
+                        if (o.IsContentOn && o.IsInvisibleOn == false)
+                        {
+                            ct += UIS.CountMapItems(lCurrent, o, LocRef.On);
+                        }
+                        if (o.IsContentAt && o.IsInvisibleAt == false)
+                        {
+                            ct += UIS.CountMapItems(lCurrent, o, LocRef.At);
+                        }
+                        if (o.IsContentBehind && o.IsInvisibleBehind == false)
+                        {
+                            ct += UIS.CountMapItems(lCurrent, o, LocRef.Behind);
+                        }
+                        if (o.IsContentUnder && o.IsInvisibleBelow == false)
+                        {
+                            ct += UIS.CountMapItems(lCurrent, o, LocRef.Under);
+                        }
+                    }
+                }
+                if (ct > 0)
+                {
+                    UIS.MapInfo += "<b>" + IFGame.Items_Here + "</b><br>";
+                    foreach (IFObject o in IFGame.CG.ObjectList.Values)
+                    {
+                        if (o.Location?.Id == lCurrent.Id && o.DescriptionLoc == null && o.IsBackground == false && o.IsTakeableLoc(lCurrent))
+                        {
+                            UIS.MapInfo += "- " + o.FullName(GameCore.Defs.Gcase.nom) + "<br>";
+                            if (o.IsContainer && o.IsClosed == false && o.IsInvisibleIn == false)
+                            {
+                                ListMapItems(lCurrent, o, LocRef.In);
+                            }
+                            if (o.IsContentOn && o.IsInvisibleOn == false)
+                            {
+                                ListMapItems(lCurrent, o, LocRef.On);
+                            }
+                            if (o.IsContentAt && o.IsInvisibleAt == false)
+                            {
+                                ListMapItems(lCurrent, o, LocRef.At);
+                            }
+                            if (o.IsContentBehind && o.IsInvisibleBehind == false)
+                            {
+                                ListMapItems(lCurrent, o, LocRef.Behind);
+                            }
+                            if (o.IsContentUnder && o.IsInvisibleBelow == false)
+                            {
+                                ListMapItems(lCurrent, o, LocRef.Under);
+                            }
+                        }
+                    }
+                }
+
+                // Puzzles
+                string puzzleString = null;
+                if (lCurrent.Id == IFGame.CG.L03_Bay.Id)
+                {
+                    if (IFGame.CG.ST_Try_Take_Fish.Val > 0 && IFGame.CG.I00_Dead_Fish.Location.Id == IFGame.CG.I03_Seaweed.Id)
+                    {
+                        puzzleString += "- " + IFGame.Help_Dead_Fish_Headline_Short + "<br>";
+                    }
+                }
+
+                if (lCurrent.Id == IFGame.CG.L04_Stone_Path.Id)
+                {
+                    if (IFGame.CG.ST_Waterfall_Try.Val > 0 && IFGame.CG.ST_Waterfall_Removed.Val == 0)
+                    {
+                        puzzleString += "- " + IFGame.Help_Waterfall_Headline_Short + "<br>";
+                    }
+                }
+                if (lCurrent.Id == IFGame.CG.L05_Stone_Path_Cave.Id)
+                {
+                    if (IFGame.CG.ST_Book_Box_Open_Try.Val > 0 && IFGame.CG.I05_Book_Box.IsClosed == true)
+                    {
+                        puzzleString += "- " + IFGame.Help_Book_Box_Headline_Short + "<br>";
+                    }
+                }
+                if (lCurrent.Id == IFGame.CG.L06_Cave.Id)
+                {
+                    if (IFGame.CG.I00_String.Location.Id == IFGame.CG.L06_Cave.Id && IFGame.CG.ST_String_Untied.Val > 0)
+                    {
+                        puzzleString += "- " + IFGame.Help_String_Headline_Short + "<br>";
+                    }
+                    if (IFGame.CG.ST_Door_Password_Try.Val > 0 && IFGame.CG.I06_Oak_Door.IsClosed == true)
+                    {
+                        puzzleString += "- " + IFGame.Help_Oak_Door_Headline_Short + "<br>";
+
+                    }
+                    if (IFGame.CG.ST_Listen_Big_Windhole.Val > 0 && IFGame.CG.ST_Poetry_Sentence3.Val == 0)
+                    {
+                        puzzleString += "- " + IFGame.Help_Stalagtites_Headline_Short + "<br>";
+
+                    }
+
+                    
+                }
+
+
+                //
+
+                if (lCurrent.Id == IFGame.CG.L07_Beach_Ship.Id)
+                {
+                    if (IFGame.CG.ST_Try_L07_Rope_Pulled.Val == 1 && IFGame.CG.ST_L07_Rope_Pulled.Val == 0)
+                    {
+                        puzzleString += "- " + IFGame.Help_Rope_Headline_Short + "<br>";
+                    }
+                    if (IFGame.CG.ST_Fuel_Empty.Val > 0 && IFGame.CG.ST_Tank_Filled.Val == 0)
+                    {
+                        puzzleString += "- " + IFGame.Help_Tank_Headline_Short + "<br>";
+                    }
+
+                    
+                }
+                if (lCurrent.Id == IFGame.CG.L08_Ship_Deck.Id)
+                {
+                    if (IFGame.CG.ST_Pennant_Know.Val > 0 && IFGame.CG.I00_Pennant.Location.Id == IFGame.CG.I08_Mast.Id)
+                    {
+                        puzzleString += "- " + IFGame.Help_Pennant_Headline_Short + "<br>";
+                    }
+                    if (IFGame.CG.I00_Long_Fabric_Strips.Location.Id == IFGame.CG.L08_Ship_Deck.Id)
+                    {
+                        puzzleString += "- " + IFGame.Help_Long_Fabric_Headline_Short + "<br>";
+                    }
+                }
+
+                
+                if (lCurrent.Id == IFGame.CG.L09_Ship_Below_Deck.Id)
+                {
+                    if (IFGame.CG.I00_Drift_Bottle.Location.Id == IFGame.CG.I09_Tub.Id && IFGame.CG.ST_Try_Take_Drift_Bottle.Val > 0)
+                    {
+                        puzzleString += "- " + IFGame.Help_Drift_Bottle_Headline_Short + "<br>";
+                    }
+                }
+                if (lCurrent.Id == IFGame.CG.L10_Captains_Cabin.Id)
+                {
+                    if (IFGame.CG.ST_Try_Bench_Cut.Val > 0 && IFGame.CG.I10_Bench.Location.Id == IFGame.CG.L10_Captains_Cabin.Id)
+                    {
+                        puzzleString += "- " + IFGame.Help_Bench_Headline_Short + "<br>";
+                    }
+                }
+
+                if (lCurrent.Id == IFGame.CG.L11_Jungle.Id)
+                {
+                    if (IFGame.CG.ST_Path_Crevice_Try.Val > 0 && IFGame.CG.L32_Crevice.LocationProp.Visited == false)
+                    {
+                        puzzleString += "- " + IFGame.Help_Jungle_Path_Headline_Short + "<br>";
+                    }
+                }
+              
+                if (lCurrent.Id == IFGame.CG.L12_Jungle.Id)
+                {
+                    if (IFGame.CG.I12_Anaconda.Location.Id == IFGame.CG.L12_Jungle.Id && IFGame.CG.ST_Try_Climb_Treehouse.Val > 0)
+                    {
+                        puzzleString += "- " + IFGame.Help_Boa_Headline_Short + "<br>";
+                    }
+                }
+                if (lCurrent.Id == IFGame.CG.L15_Slope.Id)
+                {
+                    if (IFGame.CG.ST_Climb_Slope_Try.Val > 0 && IFGame.CG.L16_Hill.LocationProp.Visited == false)
+                    {
+                        puzzleString += "- " + IFGame.Help_Slope_Headline_Short + "<br>";
+                    }
+                    if (IFGame.CG.ST_Try_Take_Leaves.Val > 0 && IFGame.CG.I15_Leaf_Pile.Location.Id == IFGame.CG.I00_Zerotank.Id)
+                    {
+                        puzzleString += "- " + IFGame.Help_Leaf_Pile_Headline_Short + "<br>";
+
+                    }
+                }
+                if (lCurrent.Id == IFGame.CG.L16_Hill.Id)
+                {
+                    if (IFGame.CG.ST_Climb_Lookout_Try.Val > 0 && IFGame.CG.L20_Lookout.LocationProp.Visited == false)
+                    {
+                        puzzleString += "- " + IFGame.Help_Mast_Hill_Headline_Short + "<br>";
+                    }
+                }
+
+
+                
+                if (lCurrent.Id == IFGame.CG.L19_Inside_Pirates_Lair.Id)
+                {
+                    if (IFGame.CG.ST_Shed_Blocked.Val > 0 && IFGame.CG.I19_Garden_Shed.IsClosed == true)
+                    {
+                        puzzleString += "- " + IFGame.Help_Garden_Shed_Headline_Short + "<br>";
+                    }
+                    if (IFGame.CG.ST_Jacket_Try.Val > 0 && IFGame.CG.I00_Jacket.Location.Id == IFGame.CG.I00_Small_Zombie.Id)
+                    {
+                        puzzleString += "- " + IFGame.Help_Jacket_Headline_Short + "<br>";
+                        
+                    }
+                    if (IFGame.CG.ST_Try_Take_Blaster_Box.Val > 0 && IFGame.CG.I00_Blaster_Box.Location.Id == IFGame.CG.I19_Pole.Id)
+                    {
+                        puzzleString += "- " + IFGame.Help_Blaster_Box_Headline_Short + "<br>";
+                        
+                    }
+
+                    
+                }
+                if (lCurrent.Id == IFGame.CG.L21_Boat_Shore.Id)
+                {
+                    if (IFGame.CG.ST_Boat_Tried.Val > 0 && IFGame.CG.L22_Boat_Sea.LocationProp.Visited == false)
+                    {
+                        if (IFGame.CG.I00_Makeshift_Paddle.Location.Id == IFGame.CG.Hero.Id)
+                            puzzleString += "- " + IFGame.Help_Boat_Headline_Short + "<br>";
+                        else
+                            puzzleString += "- " + IFGame.Help_Boat2_Headline_Short + "<br>";
+                    }
+                }
+                if (IFGame.CG.I00_Big_Zombie.Location.Id == lCurrent.Id && IFGame.CG.ST_Big_Zombie.Val > 0 && IFGame.CG.ST_Boat_Tried.Val > 0 && IFGame.CG.I00_Smartwatch.Location.Id == IFGame.CG.I00_Big_Zombie.Id)
+                {
+                    puzzleString += "- " + IFGame.Help_Big_Zombie_Headline_Short + "<br>";
+
+                }
+                
+                if (lCurrent.Id == IFGame.CG.L23_Shed.Id)
+                {
+                    if (IFGame.CG.I00_Bow.Location.Id == IFGame.CG.L23_Shed.Id && IFGame.CG.ST_Try_Take_Bow.Val > 0)
+                    {
+                        puzzleString += "- " + IFGame.Help_Bow_Headline_Short + "<br>";
+                    }
+                }
+                if (lCurrent.Id == IFGame.CG.L24_Treehouse.Id)
+                {
+                    if (IFGame.CG.I00_Smartwatch.Location.Id == IFGame.CG.I00_Monkey.Id && IFGame.CG.ST_Watch_Desire.Val > 0)
+                    {
+                        puzzleString += "- " + IFGame.Help_Watch_Headline_Short + "<br>";
+                    }
+                    if (IFGame.CG.ST_Parotti_Try_Take.Val > 0 && IFGame.CG.I00_Parotti.Location.Id == IFGame.CG.I24_Perch.Id)
+                    {
+                        puzzleString += "- " + IFGame.Help_Parrot_Headline_Short + "<br>";
+
+                    }
+                }
+
+
+                if (lCurrent.Id == IFGame.CG.L26_Lair.Id)
+                {
+                    if (IFGame.CG.ST_Take_Plastic_Bucket.Val == 1 || IFGame.CG.ST_Take_Plastic_Bucket.Val == 2)
+                    {
+                        puzzleString += "- " + IFGame.Help_Plastic_Bucket_Headline_Short + "<br>";
+                    }
+                }
+                if (lCurrent.Id == IFGame.CG.L27_Shaft.Id)
+                {
+                    if (IFGame.CG.ST_Round_Door_Dialog.Val > 0 && IFGame.CG.I27_Door.IsClosed == true)
+                    {
+                        puzzleString += "- " + IFGame.Help_L27_Door_Headline_Short + "<br>";
+                    }
+                }
+                if (lCurrent.Id == IFGame.CG.L34_Valley_Stoneplate.Id)
+                {
+                    if (IFGame.CG.ST_Try_Stoneplate.Val > 0 && IFGame.CG.ST_Treasure_Allowed.Val == 0)
+                    {
+                        puzzleString += "- " + IFGame.Help_Stoneplate_Headline_Short + "<br>";
+                    }
+                }
+
+                if (lCurrent.Id == IFGame.CG.L35_Valley_Geyser.Id)
+                {
+                    if (IFGame.CG.ST_Try_Hole.Val > 0 && IFGame.CG.SC_Return_From_Valley.Active == false)
+                    {
+                        puzzleString += "- " + IFGame.Help_Geyser_Headline_Short + "<br>";
+                    }
+                }
+
+
+
+
+
+                if (puzzleString != null)
+                {
+                    UIS.MapInfo += "<b>" + IFGame.Puzzles_Here + "</b><br>" + puzzleString;
+                }
+            }
+            await ShowMapInfo();
+            UIS.MapRenderKey++;
+            await InvokeAsync(StateHasChanged);
+        }
+
+    }
+    public async Task ShowMapInfo()
+    {
+        if (UIS.MapInfo != null && UIS.CurrentMapInfo == ILayoutDescription.MapInfo.On)
+        {
+            await JS.InvokeVoidAsync("SetDisplay", "MapInfo", "block");
+        }
+        else
+        {
+            await JS.InvokeVoidAsync("SetDisplay", "MapInfo", "none");
+
+        }
+    }
+
+    public bool LocHasInfo(string loc)
+    {
+        int tVal = Int32.Parse(loc.SubString(3, 2)) + IFGame.CG.L01_Beach.Id - 1;
+
+        IFObject lCurrent = GG.FindObject((ID)tVal);
+
+        if (lCurrent != null)
+        {
+            // Notiz
+            if (lCurrent.Note != null)
+            {
+                return true;
+            }
+
+            // Items
+            foreach (IFObject o in IFGame.CG.ObjectList.Values)
+            {
+                if (o.Location?.Id == lCurrent.Id && o.DescriptionLoc == null && o.IsBackground == false && o.IsTakeableLoc(lCurrent))
+                {
+                    return true;
+                }
+            }
+            // Puzzles
+            if (lCurrent.Id == IFGame.CG.L03_Bay.Id)
+            {
+                if (IFGame.CG.ST_Try_Take_Fish.Val > 0 && IFGame.CG.I00_Dead_Fish.Location.Id == IFGame.CG.I03_Seaweed.Id)
+                {
+                    return true;
+                }
+            }
+
+            if (lCurrent.Id == IFGame.CG.L04_Stone_Path.Id)
+            {
+                if (IFGame.CG.ST_Waterfall_Try.Val > 0 && IFGame.CG.ST_Waterfall_Removed.Val == 0)
+                {
+                    return true;
+                }
+            }
+            if (lCurrent.Id == IFGame.CG.L05_Stone_Path_Cave.Id)
+            {
+                if (IFGame.CG.ST_Book_Box_Open_Try.Val > 0 && IFGame.CG.I05_Book_Box.IsClosed == true)
+                {
+                    return true;
+                }
+            }
+            if (lCurrent.Id == IFGame.CG.L06_Cave.Id)
+            {
+                if (IFGame.CG.I00_String.Location.Id == IFGame.CG.L06_Cave.Id && IFGame.CG.ST_String_Untied.Val > 0)
+                {
+                    return true;
+                }
+                if (IFGame.CG.ST_Door_Password_Try.Val > 0 && IFGame.CG.I06_Oak_Door.IsClosed == true)
+                {
+                    return true;
+
+                }
+                if (IFGame.CG.ST_Door_Password_Try.Val > 0 && IFGame.CG.I06_Oak_Door.IsClosed == true)
+                {
+                    return true;
+
+                }
+                if (IFGame.CG.ST_Listen_Big_Windhole.Val > 0 && IFGame.CG.ST_Poetry_Sentence3.Val == 0)
+                {
+                    return true;
+
+                }
+
+
+            }
+            if (lCurrent.Id == IFGame.CG.L07_Beach_Ship.Id)
+            {
+                if (IFGame.CG.ST_Try_L07_Rope_Pulled.Val == 1 && IFGame.CG.ST_L07_Rope_Pulled.Val == 0)
+                {
+                    return true;
+                }
+                if (IFGame.CG.ST_Fuel_Empty.Val > 0 && IFGame.CG.ST_Tank_Filled.Val == 0)
+                {
+                    return true;
+                }
+
+
+            }
+            if (lCurrent.Id == IFGame.CG.L08_Ship_Deck.Id)
+            {
+                if (IFGame.CG.ST_Pennant_Know.Val > 0 && IFGame.CG.I00_Pennant.Location.Id == IFGame.CG.I08_Mast.Id)
+                {
+                    return true;
+                }
+                if (IFGame.CG.I00_Long_Fabric_Strips.Location.Id == IFGame.CG.L08_Ship_Deck.Id)
+                {
+                    return true;
+                }
+            }
+
+
+            if (lCurrent.Id == IFGame.CG.L09_Ship_Below_Deck.Id)
+            {
+                if (IFGame.CG.I00_Drift_Bottle.Location.Id == IFGame.CG.I09_Tub.Id && IFGame.CG.ST_Try_Take_Drift_Bottle.Val > 0)
+                {
+                    return true;
+                }
+            }
+            if (lCurrent.Id == IFGame.CG.L10_Captains_Cabin.Id)
+            {
+                if (IFGame.CG.ST_Try_Bench_Cut.Val > 0 && IFGame.CG.I10_Bench.Location.Id == IFGame.CG.L10_Captains_Cabin.Id)
+                {
+                    return true;
+                }
+            }
+
+            if (lCurrent.Id == IFGame.CG.L11_Jungle.Id)
+            {
+                if (IFGame.CG.ST_Path_Crevice_Try.Val > 0 && IFGame.CG.L32_Crevice.LocationProp.Visited == false)
+                {
+                    return true;
+                }
+            }
+
+            if (lCurrent.Id == IFGame.CG.L12_Jungle.Id)
+            {
+                if (IFGame.CG.I12_Anaconda.Location.Id == IFGame.CG.L12_Jungle.Id && IFGame.CG.ST_Try_Climb_Treehouse.Val > 0)
+                {
+                    return true;
+                }
+            }
+            if (lCurrent.Id == IFGame.CG.L15_Slope.Id)
+            {
+                if (IFGame.CG.ST_Climb_Slope_Try.Val > 0 && IFGame.CG.L16_Hill.LocationProp.Visited == false)
+                {
+                    return true;
+                }
+                if (IFGame.CG.ST_Try_Take_Leaves.Val > 0 && IFGame.CG.I15_Leaf_Pile.Location.Id == IFGame.CG.I00_Zerotank.Id)
+                {
+                    return true;
+
+                }
+            }
+            if (lCurrent.Id == IFGame.CG.L16_Hill.Id)
+            {
+                if (IFGame.CG.ST_Climb_Lookout_Try.Val > 0 && IFGame.CG.L20_Lookout.LocationProp.Visited == false)
+                {
+                    return true;
+                }
+            }
+
+
+
+            if (lCurrent.Id == IFGame.CG.L19_Inside_Pirates_Lair.Id)
+            {
+                if (IFGame.CG.ST_Shed_Blocked.Val > 0 && IFGame.CG.I19_Garden_Shed.IsClosed == true)
+                {
+                    return true;
+                }
+                if (IFGame.CG.ST_Jacket_Try.Val > 0 && IFGame.CG.I00_Jacket.Location.Id == IFGame.CG.I00_Small_Zombie.Id)
+                {
+                    return true;
+
+                }
+                if (IFGame.CG.ST_Try_Take_Blaster_Box.Val > 0 && IFGame.CG.I00_Blaster_Box.Location.Id == IFGame.CG.I19_Pole.Id)
+                {
+                    return true;
+
+                }
+
+
+            }
+            if (lCurrent.Id == IFGame.CG.L21_Boat_Shore.Id)
+            {
+                if (IFGame.CG.ST_Boat_Tried.Val > 0 && IFGame.CG.L22_Boat_Sea.LocationProp.Visited == false)
+                {
+                    if (IFGame.CG.I00_Makeshift_Paddle.Location.Id == IFGame.CG.Hero.Id)
+                        return true;
+                    else
+                        return true;
+                }
+            }
+            if (IFGame.CG.I00_Big_Zombie.Location.Id == lCurrent.Id && IFGame.CG.ST_Big_Zombie.Val > 0 && IFGame.CG.ST_Boat_Tried.Val > 0 && IFGame.CG.I00_Smartwatch.Location.Id == IFGame.CG.I00_Big_Zombie.Id)
+            {
+                return true;
+
+            }
+
+            if (lCurrent.Id == IFGame.CG.L23_Shed.Id)
+            {
+                if (IFGame.CG.I00_Bow.Location.Id == IFGame.CG.L23_Shed.Id && IFGame.CG.ST_Try_Take_Bow.Val > 0)
+                {
+                    return true;
+                }
+            }
+            if (lCurrent.Id == IFGame.CG.L24_Treehouse.Id)
+            {
+                if (IFGame.CG.I00_Smartwatch.Location.Id == IFGame.CG.I00_Monkey.Id && IFGame.CG.ST_Watch_Desire.Val > 0)
+                {
+                    return true;
+                }
+                if (IFGame.CG.ST_Parotti_Try_Take.Val > 0 && IFGame.CG.I00_Parotti.Location.Id == IFGame.CG.I24_Perch.Id)
+                {
+                    return true;
+
+                }
+            }
+
+
+            if (lCurrent.Id == IFGame.CG.L26_Lair.Id)
+            {
+                if (IFGame.CG.ST_Take_Plastic_Bucket.Val == 1 || IFGame.CG.ST_Take_Plastic_Bucket.Val == 2)
+                {
+                    return true;
+                }
+            }
+            if (lCurrent.Id == IFGame.CG.L27_Shaft.Id)
+            {
+                if (IFGame.CG.ST_Round_Door_Dialog.Val > 0 && IFGame.CG.I27_Door.IsClosed == true)
+                {
+                    return true;
+                }
+            }
+            if (lCurrent.Id == IFGame.CG.L34_Valley_Stoneplate.Id)
+            {
+                if (IFGame.CG.ST_Try_Stoneplate.Val > 0 && IFGame.CG.ST_Treasure_Allowed.Val == 0)
+                {
+                    return true;
+                }
+            }
+
+            if (lCurrent.Id == IFGame.CG.L35_Valley_Geyser.Id)
+            {
+                if (IFGame.CG.ST_Try_Hole.Val > 0 && IFGame.CG.SC_Return_From_Valley.Active == false)
+                {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    public void ListMapItems(IFObject lCurrent, IFObject oSource, LocRef lrSource)
+    {
+        foreach (IFObject o in IFGame.CG.ObjectList.Values)
+        {
+            // Only objects located in/on/... the source object, not the room itself (would recurse endlessly)
+            if (o.Location?.Id == oSource.Id && o.LocRef == lrSource && o.DescriptionLoc == null && o.IsBackground == false && o.IsTakeableLoc(lCurrent))
+            {
+
+                UIS.MapInfo += "- " + o.FullName(Gcase.nom) + "<br>";
+                if (o.IsContainer && o.IsClosed == false && o.IsInvisibleIn == false)
+                {
+                    ListMapItems(lCurrent, o, LocRef.In);
+                }
+                if (o.IsContentOn && o.IsInvisibleOn == false)
+                {
+                    ListMapItems(lCurrent, o, LocRef.On);
+                }
+                if (o.IsContentAt && o.IsInvisibleAt == false)
+                {
+                    ListMapItems(lCurrent, o, LocRef.At);
+                }
+                if (o.IsContentBehind && o.IsInvisibleBehind == false)
+                {
+                    ListMapItems(lCurrent, o, LocRef.Behind);
+                }
+                if (o.IsContentUnder && o.IsInvisibleBelow == false)
+                {
+                    ListMapItems(lCurrent, o, LocRef.Under);
+                }
+            }
+        }
+
+    }
+
+    // private bool LocHasInfo(string loc) => HasInfo?.Invoke(loc) ?? false;
+
+    private bool MapAvail(IFObject Loc)
+        => Loc.LocationProp.Visited || MapMode;
+
+    private bool MapAvail(IFObject Loc1, IFObject Loc2)
+        => (Loc1.LocationProp.Visited && Loc2.LocationProp.Visited) || MapMode;
+
+    private bool MapAvailOr(IFObject Loc1, IFObject Loc2)
+        => Loc1.LocationProp.Visited || Loc2.LocationProp.Visited || MapMode;
+
+    private bool MapAvailOr(IFObject Loc1, IFObject Loc2, IFObject Loc3)
+        => Loc1.LocationProp.Visited || Loc2.LocationProp.Visited || Loc3.LocationProp.Visited || MapMode;
+}

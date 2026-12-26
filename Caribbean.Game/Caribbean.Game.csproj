@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Caribbean.Game: the game logic of Caribbean Nightmare (IFGame : BaseIFGame, vocabulary, objects, texts). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>GameCore</RootNamespace>
+	  <!-- Warnungen global unterdrücken -->
+	  <NoWarn>$(NoWarn);CS8602;CS8604;CS8600;CS8601</NoWarn>
+    <DefineConstants>$(DefineConstants);IFCOMP</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <Optimize>False</Optimize>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\IFFV2\IFF.Core\IFF.Core.csproj" />
+  </ItemGroup>
+
+</Project>

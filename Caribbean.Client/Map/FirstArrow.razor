@@ -1,0 +1,38 @@
+﻿<svg style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;z-index:1000;">
+    <defs>
+        <marker id="@markerId"
+                markerWidth="8"
+                markerHeight="8"
+                refX="4"
+                refY="4"
+                opacity="@Opacity%"
+                orient="auto-start-reverse"
+                markerUnits="strokeWidth">
+            <path d="M 0 0 L 8 4 L 0 8 Z"
+                  fill="@Color" />
+        </marker>
+    </defs>
+
+    <line x1="@X1"
+          y1="@Y1"
+          x2="@X2"
+          y2="@Y2"
+          opacity="@Opacity%"
+          stroke="@Color"
+          stroke-width="@StrokeWidth"
+          marker-start="url(#@markerId)"
+          />
+</svg>
+
+@code {
+    private readonly string markerId = $"arrow-{Guid.NewGuid():N}";
+
+    [Parameter] public double X1 { get; set; }
+    [Parameter] public double Y1 { get; set; }
+    [Parameter] public double X2 { get; set; }
+    [Parameter] public double Y2 { get; set; }
+    [Parameter] public double Opacity { get; set; } = 100;
+
+    [Parameter] public string Color { get; set; } = "black";
+    [Parameter] public double StrokeWidth { get; set; } = 1;
+}

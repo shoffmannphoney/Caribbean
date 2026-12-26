@@ -1,0 +1,89 @@
+﻿@using System.Globalization
+@inject IFF.Client.UIServices Theme
+
+<svg style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;z-index:1000">
+    <defs>
+        <marker id="@markerId"
+                markerWidth="8"
+                markerHeight="8"
+                refX="4"
+                refY="4"
+                opacity="@Opacity%"
+                orient="auto-start-reverse"
+                markerUnits="strokeWidth">
+            <path d="M 0 0 L 8 4 L 0 8 Z"
+                  fill="@Color" />
+        </marker>
+    </defs>
+
+    <line x1="@Svg(X1)"
+          y1="@Svg(Y1)"
+          x2="@Svg(X2)"
+          y2="@Svg(Y2)"
+          opacity="@Opacity%"
+          style="z-index: 1000;"
+          stroke="@Color"
+          stroke-width="@Svg(StrokeWidth)"
+          marker-end="url(#@markerId)" />
+
+    <text x="@Svg(ULabelX)"
+          y="@Svg(ULabelY)"
+          fill="@Color"
+          opacity="@Opacity%"
+          font-size="@FontSize"
+          text-anchor="middle"
+          dominant-baseline="middle">
+        @Text1
+    </text>
+
+    <text x="@Svg(DLabelX)"
+          y="@Svg(DLabelY)"
+          fill="@Color"
+          opacity="@Opacity%"
+          font-size="@FontSize"
+          font-family="@Theme.FontFamily"
+          text-anchor="middle"
+          dominant-baseline="middle">
+        @Text2
+
+    </text>
+</svg>
+
+@code {
+    private readonly string markerId = $"arrow-{Guid.NewGuid():N}";
+
+    [Parameter] public double X1 { get; set; }
+    [Parameter] public double Y1 { get; set; }
+    [Parameter] public double X2 { get; set; }
+    [Parameter] public double Y2 { get; set; }
+    [Parameter] public double Opacity { get; set; } = 100;
+
+    [Parameter] public string Color { get; set; } = "Black";
+    [Parameter] public double StrokeWidth { get; set; } = 1;
+    [Parameter] public int FontSize { get; set; } = 14;
+
+    [Parameter] public string Text1 { get; set; } = "U";
+    [Parameter] public string Text2 { get; set; } = "D";
+
+    // Abstand der U-/D-Beschriftung von der Linie
+    [Parameter] public double LabelDistance { get; set; } = 12;
+
+    private double DeltaX => X2 - X1;
+    private double DeltaY => Y2 - Y1;
+    private double Length => Math.Sqrt(DeltaX * DeltaX + DeltaY * DeltaY);
+
+    // Normalenvektor zur Linie
+    private double OffsetX => Length > 0 ? -DeltaY / Length * LabelDistance : 0;
+    private double OffsetY => Length > 0 ? DeltaX / Length * LabelDistance : -LabelDistance;
+
+    // U am ersten Pfeil
+    private double ULabelX => X1 + 30;
+    private double ULabelY => Y1 + OffsetY + 5;
+
+    // D am zweiten Pfeil
+    private double DLabelX => X2 + 30;
+    private double DLabelY => Y2 + OffsetY;
+
+    private static string Svg(double value) =>
+        value.ToString(CultureInfo.InvariantCulture);
+}

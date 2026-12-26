@@ -1,0 +1,47 @@
+﻿@inject IFF.Client.UIServices Theme
+
+<div id="@Id"
+     style="position:absolute;
+    left:@Leftpx;
+    top:@Toppx;
+    width:@Widthpx;
+    height:@Heightpx;
+    z-index:5;
+    pointer-events:none;
+    border:2px solid @Theme.Webcol_BGBG;
+    box-sizing:border-box;">
+
+    <span style="position:absolute;
+        top:-0.75em;
+        left:50%;
+        transform:translateX(@TextShift%);
+        padding:0 8px;
+        background-color:@Theme.Webcol_BG;
+        color:@Theme.Webcol_FG;
+        z-index:5;
+        font-size:@Theme.FontSizeNormal;
+        font-family:@Theme.FontFamily;
+          line-height:1.5;
+        white-space:nowrap;">
+        @Text
+    </span>
+
+    @ChildContent
+</div>
+
+@code {
+    [Parameter] public string Id { get; set; } = $"square-{Guid.NewGuid():N}";
+    [Parameter] public int Left { get; set; }
+    [Parameter] public int Top { get; set; }
+    [Parameter] public int Width { get; set; }
+    [Parameter] public int Height { get; set; }
+    [Parameter] public int TextShift { get; set; } = -50;
+    [Parameter] public string Text { get; set; } = string.Empty;
+
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private string Leftpx => $"{Left}px";
+    private string Toppx => $"{Top}px";
+    private string Widthpx => $"{Width}px";
+    private string Heightpx => $"{Height}px";
+}

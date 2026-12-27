@@ -1,4 +1,4 @@
-@* Game specific part of the title screen of Caribbean Nightmare. Rendered by the Home page of the framework (IFF.Client)
+﻿@* Game specific part of the title screen of Caribbean Nightmare. Rendered by the Home page of the framework (IFF.Client)
    above the play button; registered through CaribbeanGameUI.HomeComponentType. The top level elements fade in one
    after the other (animation of the Home page). Texts: Caribbean.Game/loca_game.cs (Game_Subtitle*), title image:
    wwwroot/title_small.jpg *@
@@ -21,5 +21,5 @@
     @IFGame.Game_Subtitle2
 </h4>
 <h4 style="font-family:@UIS.FontFamily; font-size:@UIS.FontSizeNormal; margin-top:50px;">
-    @String.Format(BaseIFGame.Game_Subtitle4, GlobalConstants.GlobalConstants.Version_Game_V1, GlobalConstants.GlobalConstants.Version_Game_V2, GlobalConstants.GlobalConstants.Version_Game_V3, GlobalConstants.GlobalConstants.Version_Game_Year, GlobalConstants.GlobalConstants.Version_Game_Month, GlobalConstants.GlobalConstants.Version_Game_Day, GlobalConstants.GlobalConstants.Version_Beta == true ? "(BETA)" : "")
+    @String.Format(BaseIFGame.Game_Subtitle4, GlobalConstants.GameConstants.Version_Game_V1, GlobalConstants.GameConstants.Version_Game_V2, GlobalConstants.GameConstants.Version_Game_V3, GlobalConstants.GameConstants.Version_Game_Year, GlobalConstants.GameConstants.Version_Game_Month, GlobalConstants.GameConstants.Version_Game_Day, GlobalConstants.GameConstants.Version_Beta == true ? "(BETA)" : "")
 </h4>

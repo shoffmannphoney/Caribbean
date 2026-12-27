@@ -6013,6 +6013,9 @@ public partial class IFGame : BaseIFGame
     /// <summary>Typed access to the current game (GG.Game is BaseIFGame in the framework).</summary>
     public static IFGame CG => (IFGame)GlobalSpecs.CurrentGame!.Game;
 
+    /// <summary>Savegames / autosave of this game on or off (GameConstants.Game_Has_Savegames).</summary>
+    public override bool HasSavegames => GlobalConstants.GameConstants.Game_Has_Savegames;
+
     public static void Register()
     {
         BaseIFGame.GameFactory = initializer => new IFGame(initializer!);

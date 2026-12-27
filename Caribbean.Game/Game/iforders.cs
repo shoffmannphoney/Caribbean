@@ -2788,14 +2788,14 @@ public partial class IFGame : BaseIFGame
 
         string s1 = String.Format("IFF Version {0}.{1}.{2}, {3}/{4}/{5}", GlobalConstants.GlobalConstants.Version_IFF_V1, GlobalConstants.GlobalConstants.Version_IFF_V2, GlobalConstants.GlobalConstants.Version_IFF_V3, GlobalConstants.GlobalConstants.Version_IFF_Year, GlobalConstants.GlobalConstants.Version_IFF_Month, GlobalConstants.GlobalConstants.Version_IFF_Day);
 
-        if( GlobalConstants.GlobalConstants.Version_Beta == true )
+        if( GlobalConstants.GameConstants.Version_Beta == true )
             s1 += " (BETA)";
 
         StoryOutput(s1 );
 
-        s1 = String.Format("Game Version {0}.{1}.{2}, {3}/{4}/{5}", GlobalConstants.GlobalConstants.Version_Game_V1, GlobalConstants.GlobalConstants.Version_Game_V2, GlobalConstants.GlobalConstants.Version_Game_V3, GlobalConstants.GlobalConstants.Version_Game_Year, GlobalConstants.GlobalConstants.Version_Game_Month, GlobalConstants.GlobalConstants.Version_Game_Day);
+        s1 = String.Format("Game Version {0}.{1}.{2}, {3}/{4}/{5}", GlobalConstants.GameConstants.Version_Game_V1, GlobalConstants.GameConstants.Version_Game_V2, GlobalConstants.GameConstants.Version_Game_V3, GlobalConstants.GameConstants.Version_Game_Year, GlobalConstants.GameConstants.Version_Game_Month, GlobalConstants.GameConstants.Version_Game_Day);
 
-        if (GlobalConstants.GlobalConstants.Version_Beta == true)
+        if (GlobalConstants.GameConstants.Version_Beta == true)
             s1 += " (BETA)";
 
         StoryOutput(s1);
@@ -4661,6 +4661,13 @@ public partial class IFGame : BaseIFGame
     {
         bool handled = true;
 
+        // no savegames in this game (GameConstants.Game_Has_Savegames)
+        if (HasSavegames == false)
+        {
+            StoryOutput(Savegames_Disabled);
+            return handled;
+        }
+
         if (GS.ReplayRunning != ReplayRunningModes.none) return false;
 
 
@@ -5085,6 +5092,13 @@ public partial class IFGame : BaseIFGame
     public bool DoSave(IFOrderSummary Order)
     {
         bool handled = true;
+
+        // no savegames in this game (GameConstants.Game_Has_Savegames)
+        if (HasSavegames == false)
+        {
+            StoryOutput(Savegames_Disabled);
+            return handled;
+        }
 
         if (GS.ReplayRunning != ReplayRunningModes.none) return false;
 

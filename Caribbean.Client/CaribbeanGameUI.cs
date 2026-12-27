@@ -35,6 +35,9 @@ public class CaribbeanGameUI : IGameUIExtension
     {
         List<string> walk = new();
 
+        // "Remember": Caribbean specific order (not part of the framework)
+        walk.Add(IFGame.UI_Menu_Order_Remember);
+
         if (G.Hero.Location == G.L21_Boat_Shore || G.Hero.Location == G.L22_Boat_Sea)
             walk.Add(IFGame.UI_Menu_Order_Climb_Out);
 
@@ -49,6 +52,9 @@ public class CaribbeanGameUI : IGameUIExtension
     public List<(string Name, string CallString)> ExtraTreeEntries(GameUITree tree)
     {
         List<(string Name, string CallString)> entries = new();
+
+        // "Remember": Caribbean specific order (not part of the framework), in both trees
+        entries.Add((IFGame.UI_Menu_Remember, IFGame.UI_Menu_Order_Remember));
 
         // "Other": the poetry gestures only after the chat with the skeletons, as long as the treasure is not allowed yet
         if (tree == GameUITree.Other && (G.SC_Chat_Skeletons.Val <= 0 || G.ST_Treasure_Allowed.Val != 0))

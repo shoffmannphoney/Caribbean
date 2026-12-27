@@ -31708,6 +31708,43 @@ public partial class IFGame : BaseIFGame
                 return "I was humming quietly to myself. Hopefully, the island fever hasn't gotten any worse.";
         }
     }
+    // ---- "Remember" (Caribbean specific; formerly in the framework: loca.cs / loca_iff.cs) ----
+    public static string Remember_Failed2
+    {
+        get
+        {
+            if (GS.Language == GameCore.Defs.Language.german)
+                return "Ich versuchte, mich an [Ot1,Akk] zu erinnern.";
+            else if (GS.Language == GameCore.Defs.Language.spanish)
+                return "Intenté recordar [Ot1,Akk].";
+            else
+                return "I tried to remember [Ot1,Akk].";
+        }
+    }
+    public static string UI_Menu_Order_Remember
+    {
+        get
+        {
+            if (GS.Language == GameCore.Defs.Language.german)
+                return "Erinnere dich";
+            else if (GS.Language == GameCore.Defs.Language.spanish)
+                return "Recordar";
+            else
+                return "Remember";
+        }
+    }
+    public static string UI_Menu_Remember
+    {
+        get
+        {
+            if (GS.Language == GameCore.Defs.Language.german)
+                return "Erinnere dich";
+            else if (GS.Language == GameCore.Defs.Language.spanish)
+                return "Recordar";
+            else
+                return "Remember";
+        }
+    }
     public static string Remember_Failed
     {
         get

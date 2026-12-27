@@ -40688,6 +40688,11 @@ public partial class IFGame : BaseIFGame
                 return "Caribbean Nightmare";
         }
     }
+
+    // ---- info page (shown by <Client>/Info/InfoContent.razor) ----
+    // Block01: about the game (HTML), Block02: features, Block03/04: orders (manual, map, score, credits, about),
+    // Block05/05a: layout and mobile hints, Block06/06a: feedback, Block07..08b: known problems, Block09: transcript,
+    // Block10: contact (HTML), Block11: privacy policy (HTML).
     public static string UI_Info_Block01
     {
         get
@@ -40700,6 +40705,7 @@ public partial class IFGame : BaseIFGame
                 return "About <b>Caribbean Nightmare</b> in general and this version in particular:";
         }
     }
+
     public static string UI_Info_Block02
     {
         get
@@ -40710,6 +40716,225 @@ public partial class IFGame : BaseIFGame
                 return "Caribbean Nightmare consta de 4 capítulos, se puede jugar con teclado, ratón y comandos de voz, y permite cambiar entre inglés y alemán. Debería funcionar en todos los navegadores modernos, tanto en Windows, Mac y Linux como en dispositivos móviles.";
             else
                 return "Caribbean Nightmare consists of 4 chapters, can be played using a keyboard, mouse, and voice commands, and allows you to switch between English and German. It should run on all modern browsers, including Windows, Mac, Linux, and mobile platforms.";
+        }
+    }
+
+    public static string UI_Info_Block03
+    {
+        get
+        {
+            if (GS.Language == GameCore.Defs.Language.german)
+                return "Mit „manual“ erhältst du eine kleine Anleitung zum Spielen von IF.";
+            else if (GS.Language == GameCore.Defs.Language.spanish)
+                return "\"Manual\" te ofrece una breve guía para jugar a la ficción interactiva.";
+            else
+                return "\"Manual\" provides you with a brief guide to playing IF.";
+        }
+    }
+
+    public static string UI_Info_Block04
+    {
+        get
+        {
+            if (GS.Language == GameCore.Defs.Language.german)
+                return "Mit \"manual\" erhältst du eine kleine Anleitung zum Spielen von IF.\"Karte\" öffnet ein Fenster mit einer Karte der Spiele-Locations.\"Score\" zeigt den aktuellen Spielprogress<br>\"Credits\" gibt Infos, wer alles am Spiel mitgewirkt hat.\"About\" verrät ein paar mehr Dinge über das Spiel.";
+            else if (GS.Language == GameCore.Defs.Language.spanish)
+                return "\"Manual\" te ofrece una breve guía para jugar a la ficción interactiva. \"Map\" abre una ventana con un mapa de las ubicaciones del juego. \"Score\" muestra tu progreso actual en el juego. \"Credits\" proporciona información sobre todas las personas que han participado en el desarrollo del juego. \"About\" ofrece algunos detalles más sobre el juego.";
+            else
+                return "\"Manual\" provides you with a brief guide to playing IF. \"Map\" opens a window with a map of the game locations. \"Score\" shows your current game progress. \"Credits\" provides information about everyone who worked on the game. \"About\" reveals a few more details about the game.";
+        }
+    }
+
+    public static string UI_Info_Block05
+    {
+        get
+        {
+            if (GS.Language == GameCore.Defs.Language.german)
+                return "Das Spiel erlaubt eine Vielzahl von Layout-Modifikationen. Du kannst nicht nur verschiedene Themes wählen, sondern auch die Menüs unterschiedlich anordnen, Schriften verändern, ja, selbst Zeilenabstände und Einrückungen verändern. Auch die maximale Zeilenlänge des Fließtexts ist einstellbar.";
+            else if (GS.Language == GameCore.Defs.Language.spanish)
+                return "El juego permite personalizar la disposición de los elementos de muchas maneras. No solo puedes elegir entre diferentes temas, sino también reorganizar los menús, cambiar las fuentes e incluso ajustar el interlineado y la sangría. También puedes establecer la longitud máxima de línea del texto principal.";
+            else
+                return "The game allows for a wide variety of layout customizations. Not only can you choose from different themes, but you can also rearrange the menus, change fonts, and even adjust line spacing and indentation. You can also set the maximum line length for the body text.";
+        }
+    }
+
+    public static string UI_Info_Block05a
+    {
+        get
+        {
+            if (GS.Language == GameCore.Defs.Language.german)
+                return "Besonders für Spieler auf Mobilgeräten relevant: Mit Tap auf die Titelzeile öffnet sich eine Iconleiste mit Zugriff auf aktuell mögliche Aktionen: Gehen, Standard-Aktionen, Zugriff auf Gegenstände vor Ort oder im Inventar. Dies ergänzt und unterstützt die Links im Fließtext. Das beste Mobile-Spielerlebnis: Links im Fließtext benutzen und bei Bedarf die Iconleiste aufrufen.";
+            else if (GS.Language == GameCore.Defs.Language.spanish)
+                return "Especialmente útil para quienes juegan en dispositivos móviles: al tocar la barra de título, se abre una barra de iconos que permite acceder a las acciones disponibles en ese momento: desplazarse, realizar acciones habituales y acceder a los objetos del suelo o del inventario. Esta barra complementa y refuerza los enlaces del texto principal.<br>Para disfrutar de la mejor experiencia de juego en dispositivos móviles, utiliza los enlaces del texto principal y abre la barra de iconos cuando lo necesites.";
+            else
+                return "Especially relevant for mobile players: Tapping the title bar opens an icon bar that provides access to currently available actions: walking, standard actions, and access to items on the ground or in your inventory. This complements and supports the links in the body text. For the best mobile gaming experience: Use the links in the body text and open the icon bar as needed.";
+        }
+    }
+
+    public static string UI_Info_Block06
+    {
+        get
+        {
+            if (GS.Language == GameCore.Defs.Language.german)
+                return "Neben Bugs und fehlenden Aktionen interessieren mich insbesondere auch sprachliche Fehler in der englischen Version sowie Lücken/Fehler in der Hilfe. Auch Infos dazu, mit welchen Einstellungen, Geräten und Spielmodi ihr gespielt habt – und wie eure Erfahrungen damit waren -, sind für mich von allergrößtem Interesse. Ganz besonders interessieren mich dabei eure Erfahrungen mit dem Spielen auf Smartphones. Ich persönlich fands nicht perfekt, aber schon sehr geschmeidig. ";
+            else if (GS.Language == GameCore.Defs.Language.spanish)
+                return "Además de los errores y las acciones que falten, me interesan especialmente los errores lingüísticos de la versión inglesa, así como las omisiones o los errores en la sección de ayuda. También me interesa mucho saber qué ajustes, dispositivos y modos de juego habéis utilizado y qué experiencia habéis tenido con ellos. Me interesan especialmente vuestras experiencias jugando en smartphones. Personalmente, no me pareció una experiencia perfecta, pero sí muy fluida.";
+            else
+                return "In addition to bugs and missing actions, I’m particularly interested in language errors in the English version as well as omissions or errors in the help section. I’m also very interested in hearing about the settings, devices, and game modes you used—and what your experiences were like with them. I’m especially interested in your experiences playing on smartphones. Personally, I didn’t find it perfect, but it was very smooth.";
+        }
+    }
+
+    public static string UI_Info_Block06a
+    {
+        get
+        {
+            if (GS.Language == GameCore.Defs.Language.german)
+                return "Euer Feedback ist hochwillkommen! Natürlich vor allem, sofern Ihr über Bugs stolpert oder euch ärgert, dass bestimmte Aktionen nicht funktionieren. Auch Infos dazu, mit welchen Einstellungen, Geräten und Spielmodi ihr gespielt habt – und wie eure Erfahrungen damit waren -, sind für mich von allergrößtem Interesse. Ganz besonders interessieren mich dabei eure Erfahrungen mit dem Spielen auf Smartphones.";
+            else if (GS.Language == GameCore.Defs.Language.spanish)
+                return "¡Todos vuestros comentarios son bienvenidos! Por supuesto, especialmente si encontráis algún error o si os frustra que ciertas acciones no funcionen. También me interesa mucho saber qué ajustes, dispositivos y modos de juego habéis utilizado y qué experiencia habéis tenido con ellos. Me interesan especialmente vuestras experiencias jugando en smartphones.";
+            else
+                return "Your feedback is very welcome! Of course, especially if you come across any bugs or are frustrated that certain actions aren’t working. I’m also very interested in hearing about the settings, devices, and game modes you used—and how your experience was with them. I’m particularly interested in your experiences playing on smartphones.";
+        }
+    }
+
+    public static string UI_Info_Block07
+    {
+        get
+        {
+            if (GS.Language == GameCore.Defs.Language.german)
+                return "Bekannte Probleme: ";
+            else if (GS.Language == GameCore.Defs.Language.spanish)
+                return "Problemas conocidos:";
+            else
+                return "Known Issues:";
+        }
+    }
+
+    public static string UI_Info_Block08
+    {
+        get
+        {
+            if (GS.Language == GameCore.Defs.Language.german)
+                return "-\tModale Dialog auf Smartphones verhalten sich mindestens komisch. Wenn man damit scrollt, scrollt auch das Textfenster darunter mit. Für Mobile würde ich die „Input Area“-Variante empfehlen";
+            else if (GS.Language == GameCore.Defs.Language.spanish)
+                return "\tLos cuadros de diálogo modales en los smartphones se comportan, por decirlo suavemente, de forma extraña. Al desplazarse por ellos, la ventana de texto que hay debajo también se desplaza. Para dispositivos móviles, recomendaría la versión \"Área de entrada\".";
+            else
+                return "-\tModal dialogs on smartphones behave, to say the least, strangely. When you scroll through them, the text window below scrolls along with it. For mobile, I would recommend the “Input Area” version";
+        }
+    }
+
+    public static string UI_Info_Block08a
+    {
+        get
+        {
+            if (GS.Language == GameCore.Defs.Language.german)
+                return "-\tDas Softkeyboard überdeckt manchmal die Eingabezeile und benimmt sich auch ansonsten merkwürdig. Das Problem wird demnächst durch eine eigene Softkeyboard-Implmentierung grundsätzlich gelöst.";
+            else if (GS.Language == GameCore.Defs.Language.spanish)
+                return "-\tEl teclado virtual a veces tapa el campo de entrada y también presenta otros comportamientos extraños. Este problema se solucionará pronto de raíz mediante la implementación de un teclado virtual personalizado.";
+            else
+                return "-\tThe soft keyboard sometimes covers the input field and behaves strangely in other ways as well. The problem will soon be fundamentally resolved with a custom soft keyboard implementation.";
+        }
+    }
+
+    public static string UI_Info_Block08b
+    {
+        get
+        {
+            if (GS.Language == GameCore.Defs.Language.german)
+                return "-\tUNDO ist aktuell ’under construction’ und daher abgeklemmt.";
+            else if (GS.Language == GameCore.Defs.Language.spanish)
+                return "-\tLa función DESHACER está actualmente «en construcción» y, por tanto, está desactivada.";
+            else
+                return "-\tUNDO is currently “under construction” and is therefore disconnected.";
+        }
+    }
+
+    public static string UI_Info_Block09
+    {
+        get
+        {
+            if (GS.Language == GameCore.Defs.Language.german)
+                return "Ein Transcript wird automatisch mitgeführt und in den Savegames gespeichert. Du kannst jederzeit mit # oder * Kommentare dazu schreiben. Wenn du es herunterladen willst, musst du \"Download Transkript\" eingeben oder diesen Befehl im Menü auswählen. Danach wird automatisch eine aktuelle Transcript-Datei in deinen Download-Folder gelegt. Alternativ schreibt \"Teile Transkript\" dieses direkt auf den Server.";
+            else if (GS.Language == GameCore.Defs.Language.spanish)
+                return "Se registra automáticamente una transcripción de la partida, que también se guarda junto con las partidas guardadas. Puedes añadir comentarios en cualquier momento usando # o *. Para descargarla, escribe \"Descargar transcripción\" o selecciona este comando en el menú. Se guardará automáticamente un archivo actualizado de la transcripción en tu carpeta de descargas. Como alternativa, \"Compartir transcripción\" envía la transcripción directamente al servidor.";
+            else
+                return "A transcript is automatically recorded and saved along with your savegames. You can add comments to it at any time by starting a line with # or *. To download it, enter \"Download Transcript\" or select this command from the menu. An up-to-date transcript file will then automatically be saved to your Downloads folder. Alternatively, \"Share Transcript\" uploads the transcript directly to the server.";
+        }
+    }
+
+    public static string UI_Info_Block10
+    {
+        get
+        {
+            if (GS.Language == GameCore.Defs.Language.german)
+                return "Infos und Kritik an mich gerne über if-forum.org (Dort als StefanH gelistet), intfiction.org (als Stefan Hoffmann) und gerne auch per EMail an <a href=\"mailto:interactiveonions@gmail.com\">interactiveonions@gmail.com</a>. Die Email-Adresse ist auch der beste Weg, um mir Transcripts zukommen zu lassen. Vielen Dank im Voraus dafür!";
+            else if (GS.Language == GameCore.Defs.Language.spanish)
+                return "No dudes en enviarme tus comentarios y críticas a través de if-forum.org (donde aparezco como StefanH), intfiction.org (donde aparezco como Stefan Hoffmann) o por correo electrónico a <a href=\"mailto:interactiveonions@gmail.com\">interactiveonions@gmail.com</a>. La dirección de correo electrónico es también la mejor forma de enviarme transcripciones. ¡Muchas gracias de antemano!";
+            else
+                return "Please feel free to send me feedback and criticism via if-forum.org (listed there as StefanH), intfiction.org (listed as Stefan Hoffmann), or by email at <a href=\"mailto:interactiveonions@gmail.com\">interactiveonions@gmail.com</a>. The email address is also the best way to send me transcripts. Thank you in advance!";
+        }
+    }
+
+    public static string UI_Info_Block11
+    {
+        get
+        {
+            if (GS.Language == GameCore.Defs.Language.german)
+                return "<p>Datenschutzerklärung</p><p>1. Verantwortlicher</p><p>Stefan Hoffmann, interactiveonions@gmail.com</p><br/><p>2. Datenspeicherung (IndexedDB)</p><p>Diese Webapp speichert Spieldaten (z. B. Spielstände, Fortschritt und Einstellungen) lokal in deinem Browser (mittels IndexedDB).</p><br/><p>Zweck: Ermöglichung des Spielablaufs und Speichern des Fortschritts.</p>    <br/><p>Rechtsgrundlage: Die Speicherung ist technisch notwendig, um den von dir gewünschten Dienst bereitzustellen (§ 25 Abs. 2 Nr. 2 TTDSG).</p><br/><p>Speicherdauer: Die Daten verbleiben auf deinem Gerät, bis du diese über die Browsereinstellungen löschen oder das Spiel zurücksetzen. Wichtig: Manche Browser löschen die Spieldaten nach mehrtägiger Inaktivität.</p><br/><p>3. Datenübertragung</p><p>Grundsätzlich werden Spielstände und Spielverläufe lokal auf deinem Gerät gespeichert und nicht automatisch an einen Server übertragen.</p><p>Eine Ausnahme besteht, wenn du ausdrücklich den Befehl \"Teile Transkript\" ausführst. In diesem Fall wird das aktuelle Spieltranskript an unseren Server übertragen. Das Transkript enthält den bisherigen Spielverlauf sowie gegebenenfalls von dir eingegebene Kommentare.</p><p>Mit dem Befehl \"Name: Beliebiger Name\" kannst du einen Namen oder Nicknamen festlegen, unter dem das Transkript übertragen wird. Wenn du keinen Namen angibst, erfolgt die Übertragung unter der Bezeichnung \"anonym\".</p><p>Die Übertragung erfolgt ausschließlich auf deine ausdrückliche Veranlassung und dient der Fehleranalyse und Verbesserung des Spiels. Eine automatische Übermittlung von Spieltranskripten findet nicht statt. Die übermittelten Daten werden nicht für Werbezwecke verwendet.</p><br/><p>4. Deine Rechte</p><p>Sie haben das Recht auf Auskunft, Löschung und Einschränkung der Verarbeitung Ihrer Daten. Da die Daten lokal liegen, kannst du diese jederzeit selbst durch Löschen der Browserdaten (Cache/Website-Daten) entfernen.</p><br/>";
+            else if (GS.Language == GameCore.Defs.Language.spanish)
+                return "<p>Política de privacidad</p><p>1. Responsable del tratamiento</p><p>Stefan Hoffmann, interactiveonions@gmail.com</p><br/><p>2. Almacenamiento de datos (IndexedDB)</p><p>Esta aplicación web almacena los datos del juego (por ejemplo, partidas guardadas, progreso y configuración) localmente en tu navegador mediante IndexedDB.</p><br/><p>Finalidad: Permitir el funcionamiento del juego y guardar tu progreso.</p><br/><p>Base legal: Este almacenamiento es técnicamente necesario para prestar el servicio que has solicitado (artículo 25, apartado 2, número 2, de la TTDSG).</p><br/><p>Periodo de almacenamiento: Los datos permanecen en tu dispositivo hasta que los elimines mediante la configuración del navegador o reinicies el juego. Importante: Algunos navegadores eliminan los datos del juego después de varios días de inactividad.</p><br/><p>3. Transmisión de datos</p><p>Por regla general, las partidas guardadas y el historial del juego se almacenan localmente en tu dispositivo y no se transmiten automáticamente a ningún servidor.</p><p>Existe una excepción si ejecutas expresamente el comando \"Compartir transcripción\". En ese caso, la transcripción actual de la partida se envía a nuestro servidor. La transcripción contiene el historial de la partida, así como los comentarios que hayas introducido.</p><p>Con el comando \"Nombre: Cualquier nombre\" puedes establecer un nombre o apodo con el que se enviará la transcripción. Si no indicas ningún nombre, la transcripción se enviará con el nombre \"anónimo\".</p><p>La transmisión se realiza únicamente a petición expresa tuya y tiene como finalidad el análisis de errores y la mejora del juego. Las transcripciones nunca se envían automáticamente. Los datos transmitidos no se utilizan con fines publicitarios.</p><br/><p>4. Tus derechos</p><p>Tienes derecho a acceder a tus datos, solicitar su eliminación y limitar su tratamiento. Dado que los datos del juego se almacenan localmente, puedes eliminarlos tú mismo en cualquier momento borrando los datos del navegador (caché/datos de sitios web).</p><br/>";
+            else
+                return "<p>Privacy Policy</p><p>1. Data Controller</p><p>Stefan Hoffmann, interactiveonions@gmail.com</p><br/><p>2. Data Storage (IndexedDB)</p><p>This web app stores game data (e.g., savegames, progress, and settings) locally in your browser using IndexedDB.</p><br/><p>Purpose: To enable gameplay and save your progress.</p><br/><p>Legal basis: This storage is technically necessary to provide the service you requested (Section 25(2)(2) TTDSG).</p><br/><p>Storage duration: The data remains on your device until you delete it through your browser settings or reset the game. Important: Some browsers delete game data after several days of inactivity.</p><br/><p>3. Data Transmission</p><p>As a general rule, savegames and gameplay history are stored locally on your device and are not automatically transmitted to a server.</p><p>An exception applies if you explicitly use the \"Share Transcript\" command. In this case, the current game transcript is uploaded to our server. The transcript contains your gameplay history and any comments you may have entered.</p><p>Using the \"Name: Any Name\" command, you can specify a name or nickname under which the transcript will be submitted. If you do not specify a name, the transcript will be submitted under the name \"anonymous\".</p><p>The transcript is transmitted only at your explicit request and is used for bug analysis and game improvement. Game transcripts are never uploaded automatically. The transmitted data is not used for advertising purposes.</p><br/><p>4. Your Rights</p><p>You have the right to access, erase, and restrict the processing of your data. Since game data is stored locally, you can delete it yourself at any time by clearing your browser data (cache/website data).</p><br/>";
+        }
+    }
+
+    // ---- title screen (shown by <Client>/Home/HomeContent.razor) ----
+    public static string Game_Subtitle
+    {
+        get
+        {
+            if (GS.Language == GameCore.Defs.Language.german)
+                return "Ein interaktives Insel-Abenteuer";
+            else if (GS.Language == GameCore.Defs.Language.spanish)
+                return "Una aventura interactiva en una isla";
+            else
+                return "An interactive island adventure";
+        }
+    }
+    public static string Game_Subtitle_a
+    {
+        get
+        {
+            if (GS.Language == GameCore.Defs.Language.german)
+                return "mit Zombies, Geistern und Piraten";
+            else if (GS.Language == GameCore.Defs.Language.spanish)
+                return "con zombis, fantasmas y piratas";
+            else
+                return "with zombies, ghosts and pirates";
+        }
+    }
+    public static string Game_Subtitle2
+    {
+        get
+        {
+            if (GS.Language == GameCore.Defs.Language.german)
+                return "Written 2025/2026 by Stefan Hoffmann";
+            else if (GS.Language == GameCore.Defs.Language.spanish)
+                return "Escrito en 2025/2026 por Stefan Hoffmann";
+            else
+                return "Written 2025/2026 by Stefan Hoffmann";
+        }
+    }
+    public static string To_Old_Version
+    {
+        get
+        {
+            if (GS.Language == GameCore.Defs.Language.german)
+                return "Savegames verschwunden? Keine Panik! Es ist noch da! Zur alten Version gehts hier!";
+            else if (GS.Language == GameCore.Defs.Language.spanish)
+                return "¿Han desaparecido tus partidas guardadas? ¡No te preocupes! ¡Siguen ahí! ¡Haz clic aquí para acceder a la versión anterior!";
+            else
+                return "Save games gone? Don’t panic! It still exists! Click here for the old version!";
         }
     }
 }

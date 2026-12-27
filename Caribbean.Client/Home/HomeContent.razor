@@ -1,0 +1,25 @@
+@* Game specific part of the title screen of Caribbean Nightmare. Rendered by the Home page of the framework (IFF.Client)
+   above the play button; registered through CaribbeanGameUI.HomeComponentType. The top level elements fade in one
+   after the other (animation of the Home page). Texts: Caribbean.Game/loca_game.cs (Game_Subtitle*), title image:
+   wwwroot/title_small.jpg *@
+@using GameCore
+@inject UIServices UIS
+
+@*
+<a href="https://interactive-onions.io:5469"
+   target="_blank"
+   rel="noopener noreferrer"
+   style="font-family:@UIS.FontFamily;font-size:14px;">
+    @IFGame.To_Old_Version
+</a>
+*@
+<img src="/title_small.jpg" style="width: 100%; max-width: min(70vw, 700px); height: auto;" alt="Spiel Titel Bild" />
+<h3 style="font-family:@UIS.FontFamily;font-size:@UIS.FontSizeHeadlineSmall;margin-top:25px;">@IFGame.Game_Subtitle</h3>
+<h3 style="font-family:@UIS.FontFamily;font-size:@UIS.FontSizeHeadlineSmall;">@IFGame.Game_Subtitle_a</h3>
+<p style="font-family:@UIS.FontFamily;font-size:14px;margin-top:50px;"></p>
+<h4 style="font-family:@UIS.FontFamily; font-size:@UIS.FontSizeExtremelyLarge; margin-top:50px;">
+    @IFGame.Game_Subtitle2
+</h4>
+<h4 style="font-family:@UIS.FontFamily; font-size:@UIS.FontSizeNormal; margin-top:50px;">
+    @String.Format(BaseIFGame.Game_Subtitle4, GlobalConstants.GlobalConstants.Version_Game_V1, GlobalConstants.GlobalConstants.Version_Game_V2, GlobalConstants.GlobalConstants.Version_Game_V3, GlobalConstants.GlobalConstants.Version_Game_Year, GlobalConstants.GlobalConstants.Version_Game_Month, GlobalConstants.GlobalConstants.Version_Game_Day, GlobalConstants.GlobalConstants.Version_Beta == true ? "(BETA)" : "")
+</h4>

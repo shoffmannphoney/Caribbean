@@ -1,4 +1,4 @@
-using System.Reflection;
+﻿using System.Reflection;
 using GameCore;
 using GameCore.Core;
 using GlobalDefines;
@@ -23,8 +23,11 @@ public class CaribbeanGameUI : IGameUIExtension
     /// <summary>"CaribbeanNightmare": unchanged, so the existing savegames of the players stay visible.</summary>
     public string StorageName => IFGame.Current_IDB_Collection;
 
-    public string InfoBlock01 => IFGame.UI_Info_Block01;
-    public string InfoBlock02 => IFGame.UI_Info_Block02;
+    /// <summary>Content of the info page (texts: UI_Info_Block* in Caribbean.Game/loca_game.cs).</summary>
+    public Type? InfoComponentType => typeof(Info.InfoContent);
+
+    /// <summary>Game specific part of the title screen (texts: Game_Subtitle* in Caribbean.Game/loca_game.cs, image: wwwroot/title_small.jpg).</summary>
+    public Type? HomeComponentType => typeof(Home.HomeContent);
 
     // ---- Menus -----------------------------------------------------------------------------------------------------
 

@@ -8874,7 +8874,7 @@ public partial class IFGame : BaseIFGame
             ST_Poetry_Puzzle.Val = 1;
             // Action_RemoveWaterfall();
 
-            CG.TransferObject(P_Me, L07_Beach_Ship );  
+            CG.TransferObject(P_Me, L05_Stone_Path_Cave );  
             // ST_Ufo_Hint.Val = 2;
             ST_Fuel_Empty.Val = 3;
             ST_Read_Book.Val = 1;

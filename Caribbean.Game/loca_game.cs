@@ -24781,9 +24781,9 @@ public partial class IFGame : BaseIFGame
             if (GS.Language == GameCore.Defs.Language.german)
                 return "\"Benutze Gegenstand mit anderem Gegenstand\": Wendet einen Gegenstand mit einem anderen an. Was genau passiert, sollte sich aus dem Kontext ergeben: \"Benutze Feuerzeug mit Zigarette\". Aber vorsicht: Das hier ist ein Nichtraucherspiel. Wer auf der Insel raucht, zahlt 200€ für die Endreinigung.";
             else if (GS.Language == GameCore.Defs.Language.spanish)
-                return "\"usar objeto con otro objeto\": Utiliza un objeto con otro. Lo que sucede debería deducirse del contexto: \"usar encendedor con cigarrillo\". Pero cuidado: este es un juego libre de humo. Si fumas en la isla, tendrás que pagar 200 € por la limpieza final.";
+                return "\"usar objeto con otro objeto\": Utiliza un objeto con otro. Lo que sucede debería deducirse del contexto: \"usar encendedor con cigarrillo\". Pero cuidado: este es un juego libre de humo. Quien fume en este jardín deberá pagar 200 € por la limpieza final.";
             else
-                return "\"use item with other item\": Applies one item with another. What exactly happens should be clear from the context: \"Use lighter with cigarette\". But be careful: this is a non-smoking game. If you smoke on the island, you pay 200€ for the final cleaning.";
+                return "\"use item with other item\": Applies one item with another. What exactly happens should be clear from the context: \"Use lighter with cigarette\". But be careful: this is a non-smoking game. Anyone who smokes in this garden will be charged €200 for final cleaning.";
         }
     }
     public static string Manual_Topic_Orders_Items8
@@ -40761,7 +40761,7 @@ public partial class IFGame : BaseIFGame
         get
         {
             if (GS.Language == GameCore.Defs.Language.german)
-                return "Mit „manual“ erhältst du eine kleine Anleitung zum Spielen von IF.";
+                return "Mit „Manual“ erhältst du eine kleine Anleitung zum Spielen von IF.";
             else if (GS.Language == GameCore.Defs.Language.spanish)
                 return "\"Manual\" te ofrece una breve guía para jugar a la ficción interactiva.";
             else
@@ -40774,7 +40774,7 @@ public partial class IFGame : BaseIFGame
         get
         {
             if (GS.Language == GameCore.Defs.Language.german)
-                return "Mit \"manual\" erhältst du eine kleine Anleitung zum Spielen von IF.\"Karte\" öffnet ein Fenster mit einer Karte der Spiele-Locations.\"Score\" zeigt den aktuellen Spielprogress<br>\"Credits\" gibt Infos, wer alles am Spiel mitgewirkt hat.\"About\" verrät ein paar mehr Dinge über das Spiel.";
+                return "Mit \"Manual\" erhältst du eine kleine Anleitung zum Spielen von IF.\"Karte\" öffnet ein Fenster mit einer Karte der Spiele-Locations.\"Score\" zeigt den aktuellen Spielprogress<br>\"Credits\" gibt Infos, wer alles am Spiel mitgewirkt hat.\"About\" verrät ein paar mehr Dinge über das Spiel.";
             else if (GS.Language == GameCore.Defs.Language.spanish)
                 return "\"Manual\" te ofrece una breve guía para jugar a la ficción interactiva. \"Map\" abre una ventana con un mapa de las ubicaciones del juego. \"Score\" muestra tu progreso actual en el juego. \"Credits\" proporciona información sobre todas las personas que han participado en el desarrollo del juego. \"About\" ofrece algunos detalles más sobre el juego.";
             else
@@ -40800,11 +40800,11 @@ public partial class IFGame : BaseIFGame
         get
         {
             if (GS.Language == GameCore.Defs.Language.german)
-                return "Besonders für Spieler auf Mobilgeräten relevant: Mit Tap auf die Titelzeile öffnet sich eine Iconleiste mit Zugriff auf aktuell mögliche Aktionen: Gehen, Standard-Aktionen, Zugriff auf Gegenstände vor Ort oder im Inventar. Dies ergänzt und unterstützt die Links im Fließtext. Das beste Mobile-Spielerlebnis: Links im Fließtext benutzen und bei Bedarf die Iconleiste aufrufen.";
+                return "Besonders für Spieler auf Mobilgeräten relevant: Mit Tap auf die Titelzeile öffnet sich eine Iconleiste mit Zugriff auf aktuell mögliche Aktionen: Gehen, Standard-Aktionen, Zugriff auf Gegenstände vor Ort oder im Inventar. Alternativ dazu: Im Portraitmodus nach links swipen, dann öffnet sich ein integriertes Menü mit Standard-Aktionen-Gruppen und den Aktionen selbst. Dies ergänzt und unterstützt die Links im Fließtext. Das beste Mobile-Spielerlebnis: Links im Fließtext benutzen und bei Bedarf die Iconleiste aufrufen.";
             else if (GS.Language == GameCore.Defs.Language.spanish)
-                return "Especialmente útil para quienes juegan en dispositivos móviles: al tocar la barra de título, se abre una barra de iconos que permite acceder a las acciones disponibles en ese momento: desplazarse, realizar acciones habituales y acceder a los objetos del suelo o del inventario. Esta barra complementa y refuerza los enlaces del texto principal.<br>Para disfrutar de la mejor experiencia de juego en dispositivos móviles, utiliza los enlaces del texto principal y abre la barra de iconos cuando lo necesites.";
+                return "Especialmente relevante para quienes juegan en dispositivos móviles: al tocar la barra de título, se abre una barra de iconos que permite acceder a las acciones disponibles en ese momento: desplazarse, realizar acciones estándar e interactuar con objetos del lugar o del inventario. Como alternativa, en modo vertical, deslizar hacia la izquierda abre un menú integrado con categorías de acciones estándar y las propias acciones. Ambas opciones complementan los enlaces integrados en el texto narrativo. Para disfrutar de la mejor experiencia de juego en móviles, utiliza los enlaces del texto narrativo y recurre a la barra de iconos cuando sea necesario.";
             else
-                return "Especially relevant for mobile players: Tapping the title bar opens an icon bar that provides access to currently available actions: walking, standard actions, and access to items on the ground or in your inventory. This complements and supports the links in the body text. For the best mobile gaming experience: Use the links in the body text and open the icon bar as needed.";
+                return "Particularly relevant for players on mobile devices: tapping the title bar reveals a row of icons providing access to currently available actions: movement, standard actions, and interactions with objects at the current location or in your inventory. Alternatively, swiping left in portrait mode opens an integrated menu containing categories of standard actions and the actions themselves. Both options complement the links embedded in the story text. For the best mobile gameplay experience, use the links in the story text and open the icon bar whenever needed.";
         }
     }
 
